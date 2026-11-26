@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
+    xmlns:converters="clr-namespace:Trusted_Attendance.Models"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="Trusted_Attendance.Screens.Page_JoinSession"
+    Title="{x:Static strings:AppStrings.btn_joinSession}"
+    Shell.BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+    Shell.TitleColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"
+    Shell.ForegroundColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:CultureToFontSizeConverter x:Key="CultureToFontSize"/>
+            <converters:ConnectabilityToColorConverter x:Key="ConnectabilityToColor"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*"
+          RowSpacing="0">
+
+        <!-- Header -->
+        <Border 
+            Grid.Row="0"
+            Style="{StaticResource ProfileCardStyle}"
+            Margin="24,10,24,18">
+
+            <Grid 
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="16">
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="9"
+                    VerticalOptions="Center">
+
+                    <Label
+                        x:Name="lbl_upperCaption"
+                        Text="{x:Static strings:AppStrings.scanning}"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        CharacterSpacing="2"
+                        TextColor="{AppThemeBinding Light=#64816C, Dark=#8FB79A}"/>
+
+                    <Label
+                        x:Name="lbl_title"
+                        Text="{x:Static strings:AppStrings.msg_scanningForSessions}"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=#1B3423, Dark=#E8F5EB}"/>
+                </VerticalStackLayout>
+
+                <!-- Decorative identity mark -->
+                <Border
+                    Grid.Column="1"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    BackgroundColor="{AppThemeBinding Light=#E1F1E5, Dark=#294B35}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 21"
+                    VerticalOptions="Center">
+
+                    <Image
+                        Source="scanning_for_sessions.png"
+                        WidthRequest="44">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark=#A4E6B7}"/>
+                        </Image.Behaviors>
+                    </Image>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Available sessions -->
+        <Grid
+            x:Name="grd_availableSessions"
+            Grid.Row="1"
+            RowDefinitions="Auto,*"
+            RowSpacing="10">
+
+            <!-- List heading -->
+            <Label
+                Text="{x:Static strings:AppStrings.availableSessions}"
+                FontSize="{Binding Source=0, Converter={StaticResource CultureToFontSize}}"
+                FontAttributes="Bold"
+                CharacterSpacing="1.8"
+                TextColor="{AppThemeBinding Light=#72917A, Dark=#91B69B}"
+                VerticalOptions="Center"
+                Margin="14,0,0,0"/>
+
+            <!-- Session list and empty state -->
+            <Grid Grid.Row="1">
+                <CollectionView
+                    x:Name="lst_availableSessions"
+                    SelectionMode="Single"
+                    SelectionChanged="lst_availableSessions_SelectionChanged">
+
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid
+                                Margin="20,0"
+                                Padding="0,10"
+                                RowDefinitions="Auto,1"
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="12">
+
+                                <!-- Session order -->
+                                <Border
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Grid.RowSpan="2"
+                                    WidthRequest="32"
+                                    HeightRequest="32"
+                                    BackgroundColor="{AppThemeBinding Light=#E3F2E7, Dark=#294B35}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    VerticalOptions="Center"
+                                    Margin="0,10">
+
+                                    <Label
+                                        Text="{Binding Order}"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        TextColor="{AppThemeBinding Light=#267B43, Dark=#A4E6B7}"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+                                </Border>
+
+                                <!-- Session information -->
+                                <Grid
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    RowDefinitions="Auto,Auto"
+                                    RowSpacing="3"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="{Binding SessionName}"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        TextColor="{Binding IsConnectable, Converter={StaticResource ConnectabilityToColor}}"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1"/>
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Text="{Binding SignalStrength, StringFormat='🌐 {0}'}"
+                                        FontSize="11"
+                                        TextColor="{AppThemeBinding Light={StaticResource CollectionSecondaryText_Light}, Dark={StaticResource CollectionSecondaryText_Dark}}"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1"/>
+                                </Grid>
+
+                                <!-- Bottom separator -->
+                                <BoxView
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    HeightRequest="1"
+                                    Margin="0,5,0,0"
+                                    Color="{AppThemeBinding Light=#DCE9DF, Dark=#2B4032}"
+                                    VerticalOptions="End"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Top fade -->
+                <BoxView
+                    HeightRequest="20"
+                    VerticalOptions="Start"
+                    InputTransparent="True"
+                    ZIndex="1">
+
+                    <BoxView.Background>
+                        <LinearGradientBrush
+                            StartPoint="0,0"
+                            EndPoint="0,1">
+
+                            <GradientStop
+                                Color="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+                                Offset="0"/>
+
+                            <GradientStop
+                                Color="Transparent"
+                                Offset="1"/>
+                        </LinearGradientBrush>
+                    </BoxView.Background>
+
+                </BoxView>
+
+                <!-- Bottom fade -->
+                <BoxView
+                    HeightRequest="20"
+                    VerticalOptions="End"
+                    InputTransparent="True"
+                    ZIndex="1">
+
+                    <BoxView.Background>
+                        <LinearGradientBrush
+                            StartPoint="0,0"
+                            EndPoint="0,1">
+
+                            <GradientStop
+                                Color="Transparent"
+                                Offset="0"/>
+
+                            <GradientStop
+                                Color="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+                                Offset="1"/>
+
+                        </LinearGradientBrush>
+                    </BoxView.Background>
+                </BoxView>
+
+                <!-- Empty state -->
+                <Label
+                    x:Name="lbl_noSessionsAvailable"
+                    Style="{StaticResource EmptyCollectionStyle}"
+                    Text="{x:Static strings:AppStrings.noSessionsAvailable}"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

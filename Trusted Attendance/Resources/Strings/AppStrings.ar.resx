@@ -1,0 +1,280 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="btn_changeYourName" xml:space="preserve">
+    <value>تغيير اسمك</value>
+  </data>
+  <data name="btn_createNewSession" xml:space="preserve">
+    <value>إنشاء جلسة جديدة</value>
+  </data>
+  <data name="btn_joinSession" xml:space="preserve">
+    <value>الانضمام لجلسة</value>
+  </data>
+  <data name="btn_viewAllHistory" xml:space="preserve">
+    <value>عرض جميع السجلات</value>
+  </data>
+  <data name="cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="confirm" xml:space="preserve">
+    <value>تأكيد</value>
+  </data>
+  <data name="error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="mainScreenTitle" xml:space="preserve">
+    <value>مرحبًا</value>
+  </data>
+  <data name="msg_configureNamePrompt" xml:space="preserve">
+    <value>من فضلك قدم الاسم الذي ترغب في استخدامه في الجلسات.</value>
+  </data>
+  <data name="msg_fieldIsRequired" xml:space="preserve">
+    <value>يجب عليك عدم ترك هذا الحقل فارغًا.</value>
+  </data>
+  <data name="tryAgain" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="unknown" xml:space="preserve">
+    <value>مجهول</value>
+  </data>
+  <data name="msg_configureYourName" xml:space="preserve">
+    <value>أدخل اسمك</value>
+  </data>
+  <data name="msg_enterSessionName" xml:space="preserve">
+    <value>أدخل اسم الجلسة</value>
+  </data>
+  <data name="msg_createNewSessionPrompt" xml:space="preserve">
+    <value>من فضلك أدخل اسم الجلسة التي تريد إنشاءها.</value>
+  </data>
+  <data name="activeSession" xml:space="preserve">
+    <value>جلسة نشطة</value>
+  </data>
+  <data name="cancelSession" xml:space="preserve">
+    <value>إلغاء الجلسة</value>
+  </data>
+  <data name="msg_cancelSessionConfirm" xml:space="preserve">
+    <value>هل أنت متأكد من رغبتك في إلغاء هذه الجلسة؟ جميع البيانات المرتبطة بها ستختفي.</value>
+  </data>
+  <data name="returnToSession" xml:space="preserve">
+    <value>العودة للجلسة</value>
+  </data>
+  <data name="btn_completeSession" xml:space="preserve">
+    <value>إنهاء الجلسة والرجوع</value>
+  </data>
+  <data name="complete" xml:space="preserve">
+    <value>إنهاء</value>
+  </data>
+  <data name="msg_completeSessionConfirm" xml:space="preserve">
+    <value>هل أنت متأكد من رغبتك في إنهاء هذه الجلسة؟</value>
+  </data>
+  <data name="selectMinutes" xml:space="preserve">
+    <value>اختيار الدقائق</value>
+  </data>
+  <data name="selectSeconds" xml:space="preserve">
+    <value>اختيار الثواني</value>
+  </data>
+  <data name="btn_saveAndReturn" xml:space="preserve">
+    <value>حفظ ورجوع</value>
+  </data>
+  <data name="msg_scanningForSessions" xml:space="preserve">
+    <value>جار البحث عن الجلسات القريبة منك للانضمام.</value>
+  </data>
+  <data name="ok" xml:space="preserve">
+    <value>حسنًا</value>
+  </data>
+  <data name="msg_bluetoothAccessIsRequired" xml:space="preserve">
+    <value>نحتاج الوصول للبلوتوث لاكتشاف الأجهزة القريبة فقدم الإذن من فضلك.</value>
+  </data>
+  <data name="warning" xml:space="preserve">
+    <value>تنبيه</value>
+  </data>
+  <data name="msg_bluetoothDisabled_creating" xml:space="preserve">
+    <value>من فضلك قم بتشغيل البلوتوث حتى تنشئ جلسة.</value>
+  </data>
+  <data name="noStudentsOnline" xml:space="preserve">
+    <value>لم ينضم أي طالب بعد.</value>
+  </data>
+  <data name="students" xml:space="preserve">
+    <value>الطلاب</value>
+  </data>
+  <data name="sessions" xml:space="preserve">
+    <value>الجلسات</value>
+  </data>
+  <data name="msg_bluetoothDisabled_joining" xml:space="preserve">
+    <value>من فضلك قم بتشغيل البلوتوث حتى تنضم لجلسة.</value>
+  </data>
+  <data name="noSessionsAvailable" xml:space="preserve">
+    <value>لم يتم العثور على أي جلسة.</value>
+  </data>
+  <data name="excellent" xml:space="preserve">
+    <value>ممتازة</value>
+  </data>
+  <data name="good" xml:space="preserve">
+    <value>جيدة</value>
+  </data>
+  <data name="weak" xml:space="preserve">
+    <value>ضعيفة</value>
+  </data>
+  <data name="veryWeak" xml:space="preserve">
+    <value>ضعيفة جدًا</value>
+  </data>
+  <data name="forbidden" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="msg_alreadyConnectedToSession" xml:space="preserve">
+    <value>أنت منضم بالفعل لهذه الجلسة.</value>
+  </data>
+  <data name="cannotConnectToSession" xml:space="preserve">
+    <value>تعذر الاتصال</value>
+  </data>
+  <data name="msg_cannotConnectToSession" xml:space="preserve">
+    <value>لم نستطع الاتصال بهذه الجلسة.
+حاول مرة أخرى.</value>
+  </data>
+  <data name="joined" xml:space="preserve">
+    <value>تم الانضمام!</value>
+  </data>
+  <data name="yourName" xml:space="preserve">
+    <value>اسمك المسجل</value>
+  </data>
+  <data name="sessionName" xml:space="preserve">
+    <value>اسم الجلسة</value>
+  </data>
+  <data name="attendees" xml:space="preserve">
+    <value>الطلاب الحاضرون</value>
+  </data>
+  <data name="scanning" xml:space="preserve">
+    <value>يتم البحث...</value>
+  </data>
+  <data name="availableSessions" xml:space="preserve">
+    <value>الجلسات المتاحة</value>
+  </data>
+  <data name="studentsHistory" xml:space="preserve">
+    <value>سجل الطلاب</value>
+  </data>
+  <data name="sessionsHistory" xml:space="preserve">
+    <value>سجل الجلسات</value>
+  </data>
+  <data name="noStudentsAvailable" xml:space="preserve">
+    <value>ما من طلاب مسجلين.</value>
+  </data>
+  <data name="noSessionsAvailableInDb" xml:space="preserve">
+    <value>ما من جلسات مسجلة.</value>
+  </data>
+</root>

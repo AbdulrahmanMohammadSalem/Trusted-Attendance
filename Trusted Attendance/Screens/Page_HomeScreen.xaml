@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="Trusted_Attendance.Screens.Page_HomeScreen"
+    Title="{x:Static strings:AppStrings.mainScreenTitle}"
+    Shell.BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+    Shell.TitleColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}">
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior 
+            StatusBarColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+            StatusBarStyle="{AppThemeBinding Light=DarkContent, Dark=LightContent}"/>
+    </ContentPage.Behaviors>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            x:Name="btn_changeStudentName"
+            Order="Primary"
+            IconImageSource="{AppThemeBinding Light=change_name_light.svg, Dark=change_name_dark.svg}"
+            Text="{x:Static strings:AppStrings.btn_changeYourName}"
+            Clicked="HandleBtnChangeStudentNameClicked">
+        </ToolbarItem>
+    </ContentPage.ToolbarItems>
+
+    <Grid Padding="24,24,24,20"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="0">
+
+        <!-- Student Profile -->
+        <Border Grid.Row="0"
+                Style="{StaticResource ProfileCardStyle}">
+
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="16">
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="9"
+                    VerticalOptions="Center">
+
+                    <Label
+                        Text="{x:Static strings:AppStrings.yourName}"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        CharacterSpacing="2"
+                        TextColor="{AppThemeBinding Light=#64816C, Dark=#8FB79A}"/>
+
+                    <Label
+                        x:Name="lbl_studentName"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light=#1B3423, Dark=#E8F5EB}"/>
+                </VerticalStackLayout>
+
+                <!-- Decorative identity mark -->
+                <Border
+                    Grid.Column="1"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    BackgroundColor="{AppThemeBinding Light=#E1F1E5, Dark=#294B35}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 21"
+                    VerticalOptions="Center">
+
+                    <Image
+                        Source="student_name.png"
+                        WidthRequest="44">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark=#A4E6B7}"/>
+                        </Image.Behaviors>
+                    </Image>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Main actions -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            Spacing="24"
+            VerticalOptions="Center"
+            MaximumWidthRequest="440"
+            HorizontalOptions="Center">
+
+            <Button
+                x:Name="btn_createSession"
+                Text="{x:Static strings:AppStrings.btn_createNewSession}"
+                Style="{StaticResource CreateButtonStyle}"
+                Clicked="HandleBtnCreateSessionClicked"/>
+
+            <Button
+                x:Name="btn_joinSession"
+                Text="{x:Static strings:AppStrings.btn_joinSession}"
+                Style="{StaticResource JoinButtonStyle}"
+                Clicked="HandleBtnJoinSessionClicked"/>
+        </VerticalStackLayout>
+
+        <!-- History -->
+        <Button
+            x:Name="btn_history"
+            Grid.Row="2"
+            Text="{x:Static strings:AppStrings.btn_viewAllHistory}"
+            Style="{StaticResource ShowAllHistoryButtonStyle}"
+            Clicked="HandleBtnHistoryClicked"/>
+    </Grid>
+</ContentPage>
