@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:converters="clr-namespace:Trusted_Attendance.Screens.Value_Converters"
+             x:Class="Trusted_Attendance.User_Interface.Pages.Page_About"
+             x:DataType="ContentPage"
+             Title="{x:Static strings:AppStrings.btn_about}"
+             Shell.BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+             Shell.TitleColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:CultureToFontSizeConverter2 x:Key="CultureToFontSize2"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid
+        RowDefinitions="Auto,*,Auto,Auto"
+        Padding="24,24,24,4">
+        
+        <Border 
+            Grid.Row="0"
+            Style="{StaticResource PageTitleCardStyle}">
+
+            <Grid ColumnDefinitions="*,Auto"
+                ColumnSpacing="16">
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="9"
+                    VerticalOptions="Center">
+
+                <Label
+                        Text="{x:Static strings:AppStrings.about_allCaps}"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        CharacterSpacing="2"
+                        TextColor="{AppThemeBinding Light=#64816C, Dark=#8FB79A}"/>
+
+                <Label
+                        Text="Trusted Attendance"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"/>
+                </VerticalStackLayout>
+
+                <!-- Decorative identity mark -->
+                <Border
+                    Grid.Column="1"
+                    Style="{StaticResource PageIdentityMark}">
+
+                <Image
+                        Source="about_light.png"
+                        WidthRequest="44">
+                    <Image.Behaviors>
+                        <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"/>
+                    </Image.Behaviors>
+                </Image>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Label
+            x:Name="lbl_mainContent"
+            Grid.Row="1"
+            TextColor="{AppThemeBinding Light={StaticResource CollectionSecondaryText_Light}, Dark={StaticResource CollectionSecondaryText_Dark}}"
+            FontSize="{Binding Source=0, Converter={StaticResource CultureToFontSize2}}"
+            VerticalOptions="Center"
+            HorizontalTextAlignment="Center"/>
+
+        <Grid
+            Grid.Row="2"
+            RowDefinitions="*,*"
+            ColumnDefinitions="*,*"
+            Padding="0,0,0,20">
+
+            <Image
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Source="aie_program.png"
+                WidthRequest="110"/>
+
+            <Image
+                Grid.Row="1"
+                Grid.Column="0"
+                Source="faculty_of_engineering.png"
+                WidthRequest="110"/>
+
+            <Image
+                Grid.Row="1"
+                Grid.Column="1"
+                Source="mansoura_university.png"
+                WidthRequest="110"/>
+        </Grid>
+
+        <Label
+            Grid.Row="3"
+            HorizontalOptions="Center"
+            HorizontalTextAlignment="Center"
+            TextColor="{AppThemeBinding Light={StaticResource CollectionSecondaryText_Light}, Dark={StaticResource CollectionSecondaryText_Dark}}"
+            FontSize="9">
+
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="© 2026 "/>
+                    <Span Text="AbdulrahmanMohammadSalem" TextDecorations="Underline">
+                        <Span.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="HandleMyNameClicked"/>
+                        </Span.GestureRecognizers>
+                    </Span>
+                    <Span Text="&#x0a;Icons by "/>
+                    <Span Text="Icons8" TextDecorations="Underline">
+                        <Span.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="HandleTheirNameClicked"/>
+                        </Span.GestureRecognizers>
+                    </Span>
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+    </Grid>
+</ContentPage>

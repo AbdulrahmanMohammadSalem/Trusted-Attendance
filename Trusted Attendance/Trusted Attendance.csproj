@@ -70,6 +70,14 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <AndroidResource Remove="Platforms\Android\Resources\drawable\splash.xml" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="Platforms\Android\Resources\values\styles.xml" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="Bluetooth.Maui" Version="4.0.27" />
 		<PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
@@ -86,19 +94,19 @@
 	    <AutoGen>True</AutoGen>
 	    <DependentUpon>AppStrings.resx</DependentUpon>
 	  </Compile>
-	  <Compile Update="Screens\Page_HomeScreen.xaml.cs">
+	  <Compile Update="User Interface\Pages\Page_HomeScreen.xaml.cs">
 	    <DependentUpon>Page_HomeScreen.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Screens\Page_JoinSession.xaml.cs">
+	  <Compile Update="User Interface\Pages\Page_JoinSession.xaml.cs">
 	    <DependentUpon>Page_JoinSession.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Screens\Page_CreateSession.xaml.cs">
-	    <DependentUpon>Page_CreateSession.xaml</DependentUpon>
+	  <Compile Update="User Interface\Pages\Page_ActiveSession.xaml.cs">
+	    <DependentUpon>Page_ActiveSession.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Screens\Page_SessionsHistory.xaml.cs">
+	  <Compile Update="User Interface\Pages\Page_SessionsHistory.xaml.cs">
 	    <DependentUpon>Page_SessionsHistory.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Screens\Page_StudentsHistory.xaml.cs">
+	  <Compile Update="User Interface\Pages\Page_StudentsHistory.xaml.cs">
 	    <DependentUpon>Page_StudentsHistory.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
@@ -111,22 +119,46 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="Screens\Page_HomeScreen.xaml">
+	  <MauiXaml Update="User Interface\Pages\Page_About.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Screens\Page_CreateSession.xaml">
+	  <MauiXaml Update="User Interface\Pages\Page_CreateSession.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Screens\Page_JoinSession.xaml">
+	  <MauiXaml Update="User Interface\Pages\Page_HomeScreen.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Screens\Page_SessionsHistory.xaml">
+	  <MauiXaml Update="User Interface\Pages\Page_ActiveSession.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Screens\Page_ShowAllHistory.xaml">
+	  <MauiXaml Update="User Interface\Pages\Page_JoinSession.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Screens\Page_StudentsHistory.xaml">
+	  <MauiXaml Update="User Interface\Pages\Page_SessionDetails.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="User Interface\Pages\Page_SessionsHistory.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="User Interface\Pages\Page_ShowAllHistory.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="User Interface\Pages\Page_StudentDetails.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="User Interface\Pages\Page_StudentsHistory.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="User Interface\Popups\Popup_AddStudent.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="User Interface\Popups\Popup_Alert.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="User Interface\Popups\Popup_ChangeYourName.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="User Interface\Popups\Popup_ChangeYourPassword.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>

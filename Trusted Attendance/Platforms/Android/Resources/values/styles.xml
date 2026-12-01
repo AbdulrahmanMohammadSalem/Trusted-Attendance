@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+	<style name="TrustedAttendance.Splash" parent="Maui.SplashTheme">
+		<item name="android:windowSplashScreenAnimatedIcon">@drawable/splash</item>
+		<item name="android:windowSplashScreenBackground">#0B753D</item>
+	</style>
+</resources>

@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text;
 using Bluetooth.Abstractions.Broadcasting;
 using Bluetooth.Abstractions.Broadcasting.Enums;
@@ -6,33 +7,52 @@ using Bluetooth.Abstractions.Broadcasting.Options;
 
 namespace Trusted_Attendance.Models.Bluetooth_Models;
 
-public sealed class BluetoothBroadcasterService(IBluetoothBroadcaster broadcaster) : IAsyncDisposable {
-    private readonly IBluetoothBroadcaster _broadcaster = broadcaster ?? throw new ArgumentNullException(nameof(broadcaster));
+public sealed class BluetoothBroadcasterService : IAsyncDisposable {
+    public event EventHandler<bool> BluetoothStateChanged;
+    public event EventHandler<string> StudentIdentified;
+
+    private readonly IBluetoothBroadcaster _broadcaster;
+    private readonly IBluetoothStatus _bluetoothStatus;
     private readonly SemaphoreSlim _lifecycleLock = new(1, 1);
 
     private IBluetoothLocalCharacteristic _studentNameChar, _sessionNameChar;
-    private readonly HashSet<string> _connectedClients = [];
-    private bool _disposed;
+    private readonly ConcurrentBag<string> _connectedClients = [];
+    private bool _disposed, _running = false;
     private string _sessionName;
     private readonly int _hostId = Random.Shared.Next(int.MinValue, int.MaxValue); // Singleton
 
-    public event EventHandler BluetoothPermissionDenied;
-    public event EventHandler<string> StudentIdentified;
+    public BluetoothBroadcasterService(IBluetoothBroadcaster broadcaster, IBluetoothStatus bluetoothStatus) {
+        _broadcaster = broadcaster ?? throw new ArgumentNullException(nameof(broadcaster));
+        _bluetoothStatus = bluetoothStatus ?? throw new ArgumentNullException(nameof(bluetoothStatus));
 
-    public async Task<bool> InitiateAsync(string sessionName) {
+        _bluetoothStatus.StateChanged += HandleBluetoothStateChanged;
+    }
+
+    private async void HandleBluetoothStateChanged(object sender, bool active) {
+        if (!_running)
+            return;
+
+        if (active)
+            await _broadcaster.StartBroadcastingIfNeededAsync(new BroadcastingOptions {
+                AdvertisedServiceUuids = [Globals.HostServiceGuid],
+                IncludeDeviceName = false
+            });
+        else
+            await _broadcaster.StopBroadcastingIfNeededAsync();
+
+        await ExecuteOnMainThreadAsync(() => BluetoothStateChanged?.Invoke(this, active));
+    }
+
+    public async Task<bool> InitiateAfterPermissionsAsync(string sessionName) {
         ObjectDisposedException.ThrowIf(_disposed, this);
 
+        _running = true;
         _sessionName = sessionName;
 
         if (_lifecycleLock.CurrentCount > 0)
             await _lifecycleLock.WaitAsync();
 
         try {
-            if (!await EnsurePermissionsAsync()) {
-                BluetoothPermissionDenied?.Invoke(this, EventArgs.Empty);
-                return false;
-            }
-
             await EnsureServicesAndCharacteristicsAsync();
             await _broadcaster.StartBroadcastingIfNeededAsync(new BroadcastingOptions {
                 AdvertisedServiceUuids = [Globals.HostServiceGuid],
@@ -116,6 +136,8 @@ public sealed class BluetoothBroadcasterService(IBluetoothBroadcaster broadcaste
     private void HandleSessionNameReadRequested(object sender, CharacteristicReadRequestEventArgs e) => e.ResponseValue = Encoding.UTF8.GetBytes($"{_sessionName}{(_connectedClients.Contains(e.ClientId) ? '0' : '1')}");
 
     public async Task TerminateAsync() {
+        _running = false;
+
         if (_disposed)
             return;
 
@@ -145,16 +167,21 @@ public sealed class BluetoothBroadcasterService(IBluetoothBroadcaster broadcaste
         _studentNameChar = null;
     }
 
-    private async Task<bool> EnsurePermissionsAsync() {
-#if ANDROID
-        await Platforms.Android.BluetoothConnectPermission.EnsureBluetoothPermissionAsync();
-#endif
-
+    public async Task<bool> EnsurePermissionsAsync() {
         if (await _broadcaster.HasBroadcasterPermissionsAsync())
             return true;
 
-        await _broadcaster.RequestBroadcasterPermissionsAsync();
+        try {
+#if ANDROID
+            await Platforms.Android.BluetoothConnectPermission.EnsureBluetoothPermissionAsync();
 
+            if (await _broadcaster.HasBroadcasterPermissionsAsync())
+                return true;
+#endif
+            await _broadcaster.RequestBroadcasterPermissionsAsync();
+        } catch {
+            return false;
+        }
 
         return await _broadcaster.HasBroadcasterPermissionsAsync();
     }

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:converters="clr-namespace:Trusted_Attendance.Screens.Value_Converters"
+             x:Class="Trusted_Attendance.User_Interface.Pages.Page_SessionsHistory"
+             Title="Page_SessionHistory"
+             Shell.BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+             Shell.TitleColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"
+             NavigationPage.HasNavigationBar="False">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:CultureToFontSizeConverter2 x:Key="CultureToFontSize2"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <Grid RowDefinitions="Auto,*">
+        <Border 
+            Grid.Row="0"
+            Style="{StaticResource PageTitleCardStyle}"
+            Margin="24,10,24,18">
+
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="16">
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="9"
+                    VerticalOptions="Center">
+
+                    <Label
+                        x:Name="lbl_upperCaption"
+                        Text="{x:Static strings:AppStrings.sessionsHistory_allCap_created}"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        CharacterSpacing="2"
+                        TextColor="{AppThemeBinding Light=#64816C, Dark=#8FB79A}"/>
+
+                    <Label
+                        x:Name="lbl_title"
+                        Text="{x:Static strings:AppStrings.sessionsHistory_createdCaption}"
+                        FontSize="{Binding Source=0, Converter={StaticResource CultureToFontSize2}}"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"/>
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Border Style="{StaticResource Badge}">
+                            <Label
+                                x:Name="lbl_totalSessions"
+                                Style="{StaticResource BadgeText}"/>
+                        </Border>
+
+                        <Border
+                            StrokeShape="RoundRectangle 12"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Background_Dark}}"
+                            Stroke="{AppThemeBinding Light=#C9E1D0, Dark=#355540}"
+                            StrokeThickness="1"
+                            Padding="11,4">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="HandleBtnToggleHistoryClicked"/>
+                            </Border.GestureRecognizers>
+                            
+                            <Label
+                                Style="{StaticResource BadgeText}"
+                                Text="{x:Static strings:AppStrings.toggleHistory}"/>
+                        </Border>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Decorative identity mark -->
+                <Border
+                    Grid.Column="1"
+                    Style="{StaticResource PageIdentityMark}">
+                    <Image
+                        Source="active_session.png"
+                        WidthRequest="44">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"/>
+                        </Image.Behaviors>
+                    </Image>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <CollectionView
+                x:Name="lst_sessions"
+                SelectionMode="Single"
+                SelectionChanged="HandleSessionsCollectionSelectionChanged">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid
+                            Margin="20,0"
+                            Padding="0,10"
+                            RowDefinitions="Auto,1"
+                            ColumnDefinitions="Auto,*"
+                            ColumnSpacing="12">
+
+                            <!-- Session id -->
+                            <Border
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Grid.RowSpan="2"
+                                WidthRequest="32"
+                                HeightRequest="32"
+                                BackgroundColor="{AppThemeBinding Light=#E3F2E7, Dark=#294B35}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                VerticalOptions="Center"
+                                Margin="0,5">
+
+                                <Label
+                                    Text="{Binding Dto.SessionId}"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+                            </Border>
+
+                            <!-- Session information -->
+                            <Grid
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                RowDefinitions="Auto,Auto"
+                                RowSpacing="3"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    Text="{Binding Dto.SessionName}"
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"
+                                    LineBreakMode="TailTruncation"
+                                    MaxLines="1"/>
+
+                                <Label
+                                    x:Name="lbl_sessionSecondaryText"
+                                    Grid.Row="1"
+                                    Text="{Binding Dto.SessionDescription}"
+                                    FontSize="11"
+                                    TextColor="{AppThemeBinding Light={StaticResource CollectionSecondaryText_Light}, Dark={StaticResource CollectionSecondaryText_Dark}}"/>
+                            </Grid>
+
+                            <!-- Bottom separator -->
+                            <BoxView
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                HeightRequest="1"
+                                Margin="0,10,0,0"
+                                Color="{AppThemeBinding Light=#DCE9DF, Dark=#2B4032}"
+                                VerticalOptions="End"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Top fade -->
+            <BoxView
+                HeightRequest="20"
+                VerticalOptions="Start"
+                InputTransparent="True"
+                ZIndex="1">
+
+                <BoxView.Background>
+                    <LinearGradientBrush
+                        StartPoint="0,0"
+                        EndPoint="0,1">
+
+                        <GradientStop
+                            Color="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+                            Offset="0"/>
+
+                        <GradientStop
+                            Color="Transparent"
+                            Offset="1"/>
+                    </LinearGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+
+            <!-- Bottom fade -->
+            <BoxView
+                HeightRequest="20"
+                VerticalOptions="End"
+                InputTransparent="True"
+                ZIndex="1">
+
+                <BoxView.Background>
+                    <LinearGradientBrush
+                        StartPoint="0,0"
+                        EndPoint="0,1">
+
+                        <GradientStop
+                            Color="Transparent"
+                            Offset="0"/>
+
+                        <GradientStop
+                            Color="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+                            Offset="1"/>
+
+                    </LinearGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+
+            <!-- Empty state -->
+            <Label
+                x:Name="lbl_noSessionsAvailable"
+                Style="{StaticResource EmptyCollectionStyle}"
+                Text="{x:Static strings:AppStrings.noSessionsAvailableInDb}"/>
+        </Grid>
+    </Grid>
+</ContentPage>
+    

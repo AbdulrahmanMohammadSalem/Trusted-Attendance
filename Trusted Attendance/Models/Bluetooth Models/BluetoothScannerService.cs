@@ -10,6 +10,7 @@ namespace Trusted_Attendance.Models.Bluetooth_Models;
 
 public sealed class BluetoothScannerService : IAsyncDisposable {
     private readonly IBluetoothScanner _scanner;
+    private readonly IBluetoothStatus _bluetoothStatus;
     private readonly SemaphoreSlim _lifecycleLock = new(1, 1);
     private readonly ConnectionOptions _connectionOptions = new() {
         ConnectionRetry = new RetryOptions {
@@ -31,25 +32,28 @@ public sealed class BluetoothScannerService : IAsyncDisposable {
     };
 
     private IBluetoothRemoteDevice _connectedDevice;
-    private bool _isListening, _disposed, _writingStudentName, _firstAd = true;
+    private bool _isListening, _disposed, _writingStudentName, _firstAd = true, _running;
     private byte _maxAdPriority = 0;
     private readonly HashSet<DiscoveredSessionBackend> _recordedSessions = [];
     private readonly Dictionary<string, byte> _handledAdvertisements = [];
 
-    public BluetoothScannerService(IBluetoothScanner scanner) {
+    public BluetoothScannerService(IBluetoothScanner scanner, IBluetoothStatus bluetoothStatus) {
         _scanner = scanner ?? throw new ArgumentNullException(nameof(scanner));
+        _bluetoothStatus = bluetoothStatus ?? throw new ArgumentNullException(nameof(bluetoothStatus));
+
         _scanner.AdvertisementFilter = ad => ad.ServicesGuids.Contains(Globals.HostServiceGuid);
+        _bluetoothStatus.StateChanged += HandleBluetoothStatusChanged;
     }
 
-    public event EventHandler BluetoothPermissionDenied;
-    public event EventHandler IdentificationFailed;
     public event EventHandler<IEnumerable<int>> DiscoveredSessionsRemoved;
     public event EventHandler<DiscoveredSessionFrontend> DiscoveredSessionAdded;
     public event EventHandler<DiscoveredSessionReplacedEventArgs> DiscoveredSessionReplaced;
     public event EventHandler<DiscoveredSessionSignalStrengthChangedEventArgs> DiscoveredSessionSignalStrengthChanged;
+    public event EventHandler<bool> BluetoothStatusChanged;
 
-    public async Task<bool> InitiateAsync() {
+    public async Task<bool> InitiateAfterPermissionsAsync() {
         ObjectDisposedException.ThrowIf(_disposed, this);
+        _running = true;
 
         if (_lifecycleLock.CurrentCount > 0)
             await _lifecycleLock.WaitAsync();
@@ -60,11 +64,6 @@ public sealed class BluetoothScannerService : IAsyncDisposable {
 
             if (_isListening || _connectedDevice?.IsConnected == true)
                 return true;
-
-            if (!await EnsurePermissionsAsync()) {
-                BluetoothPermissionDenied?.Invoke(this, EventArgs.Empty);
-                return false;
-            }
 
             try {
                 await StartScanningCoreAsync();
@@ -281,7 +280,7 @@ public sealed class BluetoothScannerService : IAsyncDisposable {
                 await ReleaseRemoteDeviceAsync(device);
         }
         catch {
-            IdentificationFailed?.Invoke(this, EventArgs.Empty);
+            // Swallow the exception
         }
     }
 
@@ -330,6 +329,8 @@ public sealed class BluetoothScannerService : IAsyncDisposable {
     }
 
     public async Task TerminateAsync() {
+        _running = false;
+
         if (_disposed)
             return;
 
@@ -356,11 +357,22 @@ public sealed class BluetoothScannerService : IAsyncDisposable {
         }
     }
 
-    private async Task<bool> EnsurePermissionsAsync() {
+    public async Task<bool> EnsurePermissionsAsync() {
         if (await _scanner.HasScannerPermissionsAsync())
             return true;
 
-        await _scanner.RequestScannerPermissionsAsync();
+        try {
+#if ANDROID
+            await Platforms.Android.BluetoothConnectPermission.EnsureBluetoothPermissionAsync();
+
+            if (await _scanner.HasScannerPermissionsAsync())
+                return true;
+#endif
+            await _scanner.RequestScannerPermissionsAsync();
+        }
+        catch {
+            return false;
+        }
 
         return await _scanner.HasScannerPermissionsAsync();
     }
@@ -401,6 +413,30 @@ public sealed class BluetoothScannerService : IAsyncDisposable {
 
     private void UnsubscribeFromDeviceEvents(IBluetoothRemoteDevice device) => device.UnexpectedDisconnection -= HandleUnexpectedDisconnection;
 
+
+    private async void HandleBluetoothStatusChanged(object sender, bool active) {
+        if (!_running)
+            return;
+
+        if (active) {
+            await Task.Delay(1000);
+            await InitiateAfterPermissionsAsync();
+        }
+        else {
+            try {
+                await TerminateAsync();
+            }
+            catch {
+                // Swallow the exception
+            }
+            finally {
+                _running = true;
+            }
+        }
+
+        await ExecuteOnMainThreadAsync(() => BluetoothStatusChanged?.Invoke(this, active));
+    }
+    
     private static async Task ExecuteOnMainThreadAsync(Action action) {
         if (MainThread.IsMainThread)
             action();

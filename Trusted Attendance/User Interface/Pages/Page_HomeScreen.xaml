@@ -4,7 +4,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-    x:Class="Trusted_Attendance.Screens.Page_HomeScreen"
+    xmlns:converters="clr-namespace:Trusted_Attendance.Screens.Value_Converters"
+    x:Class="Trusted_Attendance.User_Interface.Pages.Page_HomeScreen"
+    x:DataType="ContentPage"
     Title="{x:Static strings:AppStrings.mainScreenTitle}"
     Shell.BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
     Shell.TitleColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}">
@@ -17,21 +19,49 @@
 
     <ContentPage.ToolbarItems>
         <ToolbarItem
+            x:Name="btn_about"
+            Order="Primary"
+            IsEnabled="False"
+            IconImageSource="{AppThemeBinding Light=about_light.svg, Dark=about_dark.svg}"
+            Text="{x:Static strings:AppStrings.btn_about}"
+            Clicked="HandleBtnAboutClicked">
+        </ToolbarItem>
+        
+        <ToolbarItem
+            x:Name="btn_changePassword"
+            Order="Primary"
+            IsEnabled="False"
+            IconImageSource="{AppThemeBinding Light=change_password_light.svg, Dark=change_password_dark.svg}"
+            Text="{x:Static strings:AppStrings.btn_changeYourPassword}"
+            Clicked="HandleBtnChangePasswordClicked">
+        </ToolbarItem>
+        
+        <ToolbarItem
             x:Name="btn_changeStudentName"
             Order="Primary"
+            IsEnabled="False"
             IconImageSource="{AppThemeBinding Light=change_name_light.svg, Dark=change_name_dark.svg}"
             Text="{x:Static strings:AppStrings.btn_changeYourName}"
             Clicked="HandleBtnChangeStudentNameClicked">
         </ToolbarItem>
     </ContentPage.ToolbarItems>
 
-    <Grid Padding="24,24,24,20"
-          RowDefinitions="Auto,*,Auto"
-          RowSpacing="0">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:CultureToFontSizeConverter2 x:Key="CultureToFontSize2"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid 
+        x:Name="grd_mainContent"
+        Padding="24,24,24,20"
+        RowDefinitions="Auto,*,Auto"
+        RowSpacing="0"
+        IsEnabled="False">
 
         <!-- Student Profile -->
         <Border Grid.Row="0"
-                Style="{StaticResource ProfileCardStyle}">
+                Style="{StaticResource PageTitleCardStyle}">
 
             <Grid ColumnDefinitions="*,Auto"
                   ColumnSpacing="16">
@@ -50,26 +80,21 @@
 
                     <Label
                         x:Name="lbl_studentName"
-                        FontSize="16"
+                        FontSize="{Binding Source=0, Converter={StaticResource CultureToFontSize2}}"
                         FontAttributes="Bold"
-                        TextColor="{AppThemeBinding Light=#1B3423, Dark=#E8F5EB}"/>
+                        TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"/>
                 </VerticalStackLayout>
 
                 <!-- Decorative identity mark -->
                 <Border
                     Grid.Column="1"
-                    WidthRequest="60"
-                    HeightRequest="60"
-                    BackgroundColor="{AppThemeBinding Light=#E1F1E5, Dark=#294B35}"
-                    StrokeThickness="0"
-                    StrokeShape="RoundRectangle 21"
-                    VerticalOptions="Center">
+                    Style="{StaticResource PageIdentityMark}">
 
                     <Image
                         Source="student_name.png"
                         WidthRequest="44">
                         <Image.Behaviors>
-                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark=#A4E6B7}"/>
+                            <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"/>
                         </Image.Behaviors>
                     </Image>
                 </Border>
@@ -81,19 +106,20 @@
             Grid.Row="1"
             Spacing="24"
             VerticalOptions="Center"
+            WidthRequest="170"
             MaximumWidthRequest="440"
             HorizontalOptions="Center">
 
             <Button
                 x:Name="btn_createSession"
                 Text="{x:Static strings:AppStrings.btn_createNewSession}"
-                Style="{StaticResource CreateButtonStyle}"
+                Style="{StaticResource PrimaryButtonStyle}"
                 Clicked="HandleBtnCreateSessionClicked"/>
 
             <Button
                 x:Name="btn_joinSession"
                 Text="{x:Static strings:AppStrings.btn_joinSession}"
-                Style="{StaticResource JoinButtonStyle}"
+                Style="{StaticResource SecondaryButtonStyle}"
                 Clicked="HandleBtnJoinSessionClicked"/>
         </VerticalStackLayout>
 

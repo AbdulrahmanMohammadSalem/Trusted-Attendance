@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:converters="clr-namespace:Trusted_Attendance.Screens.Value_Converters"
+    xmlns:local="clr-namespace:Trusted_Attendance.User_Interface.Pages"
+    x:Class="Trusted_Attendance.User_Interface.Pages.Page_ActiveSession"
+    x:Name="pg_activeSession"
+    Shell.BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+    Shell.TitleColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"
+    Shell.ForegroundColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:CultureToFontSizeConverter x:Key="CultureToFontSize"/>
+            <converters:CultureToFontSizeConverter2 x:Key="CultureToFontSize2"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <!-- Header -->
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,Auto,Auto"
+              Padding="0,0,12,0"
+              ColumnSpacing="10">
+            <Label
+                x:Name="lbl_pageTitle"
+                Text="{x:Static strings:AppStrings.activeSession}"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"
+                VerticalOptions="Center"/>
+
+            <Border
+                Grid.Column="1"
+                StrokeShape="RoundRectangle 12"
+                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Secondary_Dark}}"
+                Stroke="{AppThemeBinding Light=#C9E1D0, Dark=#355540}"
+                VerticalOptions="Center"
+                Padding="11,6">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="HandleBtnAddStudentClicked"/>
+                </Border.GestureRecognizers>
+
+                <Label
+                    Text="{x:Static strings:AppStrings.btn_addStudent}"
+                    VerticalOptions="Center"
+                    FontAttributes="Bold"
+                    TextColor="{AppThemeBinding Light=#22663D, Dark=#A7E4BA}"/>
+            </Border>
+
+            <Border
+                x:Name="border_onlineStudents"
+                Grid.Column="2"
+                Style="{StaticResource Badge}"
+                VerticalOptions="Center">
+
+                <HorizontalStackLayout Spacing="7" VerticalOptions="Center">
+                    <BoxView
+                        x:Name="boxView_onlineStudentsDot"
+                        WidthRequest="7"
+                        HeightRequest="7"
+                        CornerRadius="4"
+                        Color="{AppThemeBinding Light={StaticResource BadgeDot_Light}, Dark={StaticResource BadgeDot_Dark}}"
+                        BackgroundColor="Transparent"
+                        VerticalOptions="Center"/>
+                    <Label
+                        x:Name="lbl_joinedStudentsCount"
+                        Style="{StaticResource BadgeText}"
+                        Text="0"/>
+                </HorizontalStackLayout>
+            </Border>
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid
+        x:Name="grid_mainContent"
+        RowDefinitions="Auto,*,Auto"
+        RowSpacing="0">
+
+        <!-- Session overview -->
+        <Border 
+            Grid.Row="0"
+            Style="{StaticResource PageTitleCardStyle}"
+            Margin="24,10,24,18">
+
+            <Grid 
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="16">
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="9"
+                    VerticalOptions="Center">
+
+                    <Label
+                        Text="{x:Static strings:AppStrings.sessionName}"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        CharacterSpacing="2"
+                        TextColor="{AppThemeBinding Light=#64816C, Dark=#8FB79A}"/>
+                    
+                    <Label
+                        x:Name="lbl_sessionTitle"
+                        FontSize="{Binding Source=0, Converter={StaticResource CultureToFontSize2}}"
+                        FontAttributes="Bold"
+                        TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"/>
+                </VerticalStackLayout>
+
+                <!-- Decorative identity mark -->
+                <Border
+                    x:Name="border_identityMark"
+                    Grid.Column="1"
+                    Style="{StaticResource PageIdentityMark}">
+
+                    <Image
+                        Source="active_session.png"
+                        WidthRequest="44">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior x:Name="imgIdentityTint" TintColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"/>
+                        </Image.Behaviors>
+                    </Image>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Attendees -->
+        <Grid
+            Grid.Row="1"
+            RowDefinitions="Auto,*"
+            RowSpacing="10">
+
+            <!-- List heading -->
+            <Label
+                Text="{x:Static strings:AppStrings.attendees}"
+                FontSize="{Binding Source=0, Converter={StaticResource CultureToFontSize}}"
+                FontAttributes="Bold"
+                CharacterSpacing="1.8"
+                TextColor="{AppThemeBinding Light=#72917A, Dark=#91B69B}"
+                VerticalOptions="Center"
+                Margin="14,0,0,0"/>
+
+            <!-- List -->
+            <Grid Grid.Row="1">
+                <CollectionView
+                    x:Name="lst_studentNames"
+                    SelectionMode="None">
+
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid
+                                x:Name="ItemRoot"
+                                Margin="20,0"
+                                Padding="0,10"
+                                RowDefinitions="Auto,1"
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="12">
+
+                                <Grid.Behaviors>
+                                    <toolkit:TouchBehavior
+                                        LongPressDuration="750"
+                                        LongPressCommand="{Binding CollectionItemLongPressCommand, Source={x:Reference pg_activeSession}, x:DataType=local:Page_ActiveSession}"
+                                        LongPressCommandParameter="{Binding BindingContext, Source={x:Reference ItemRoot}, x:DataType=Grid}"
+                                        />
+                                </Grid.Behaviors>
+
+                                <!-- Student order -->
+                                <Border
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Grid.RowSpan="2"
+                                    WidthRequest="32"
+                                    HeightRequest="32"
+                                    BackgroundColor="{AppThemeBinding Light=#E3F2E7, Dark=#294B35}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    VerticalOptions="Center"
+                                    Margin="0,5">
+
+                                    <Label
+                                        Text="{Binding Order}"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        TextColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"/>
+                                </Border>
+
+                                <!-- Student information -->
+                                <Grid
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    RowDefinitions="Auto,Auto"
+                                    RowSpacing="3"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="{Binding StudentName}"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1"/>
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Text="{Binding JoiningTime, StringFormat='🕓 {0:hh:mm:ss tt}'}"
+                                        FontSize="11"
+                                        TextColor="{AppThemeBinding Light={StaticResource CollectionSecondaryText_Light}, Dark={StaticResource CollectionSecondaryText_Dark}}"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1"/>
+                                </Grid>
+
+                                <!-- Bottom separator -->
+                                <BoxView
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Grid.ColumnSpan="2"
+                                    HeightRequest="1"
+                                    Margin="0,10,0,0"
+                                    Color="{AppThemeBinding Light=#DCE9DF, Dark=#2B4032}"
+                                    VerticalOptions="End"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Top fade -->
+                <BoxView
+                    HeightRequest="20"
+                    VerticalOptions="Start"
+                    InputTransparent="True"
+                    ZIndex="1">
+
+                    <BoxView.Background>
+                        <LinearGradientBrush
+                            StartPoint="0,0"
+                            EndPoint="0,1">
+
+                            <GradientStop
+                                Color="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+                                Offset="0"/>
+
+                            <GradientStop
+                                Color="Transparent"
+                                Offset="1"/>
+
+                        </LinearGradientBrush>
+                    </BoxView.Background>
+
+                </BoxView>
+
+                <!-- Bottom fade -->
+                <BoxView
+                    HeightRequest="20"
+                    VerticalOptions="End"
+                    InputTransparent="True"
+                    ZIndex="1">
+
+                    <BoxView.Background>
+                        <LinearGradientBrush
+                            StartPoint="0,0"
+                            EndPoint="0,1">
+
+                            <GradientStop
+                                Color="Transparent"
+                                Offset="0"/>
+
+                            <GradientStop
+                                Color="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+                                Offset="1"/>
+
+                        </LinearGradientBrush>
+                    </BoxView.Background>
+
+                </BoxView>
+
+                <!-- Empty state -->
+                <Label
+                    x:Name="lbl_noStudentsOnline"
+                    Style="{StaticResource EmptyCollectionStyle}"
+                    Text="{x:Static strings:AppStrings.noStudentsOnline}"/>
+            </Grid>
+        </Grid>
+
+        <!-- Complete session -->
+        <Border
+            Grid.Row="2"
+            Margin="20,12,20,18"
+            Padding="5"
+            BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#17251C}"
+            Stroke="{AppThemeBinding Light=#DCE9DF, Dark=#2B4032}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 22">
+
+            <Button
+                x:Name="btn_closeSession"
+                Text="{x:Static strings:AppStrings.btn_completeSession}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"
+                HeightRequest="58"
+                CornerRadius="18"
+                FontSize="16"
+                FontAttributes="Bold"
+                Clicked="HandleBtnCloseClicked"/>
+        </Border>
+    </Grid>
+</ContentPage>

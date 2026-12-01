@@ -1,7 +1,21 @@
-﻿namespace Trusted_Attendance.Models;
+﻿using System.ComponentModel;
 
-public class StudentViewModel(string studentName, DateTime joiningTime) {
-    public short Order { get; set; }
+namespace Trusted_Attendance.Models;
+
+public class StudentViewModel(string studentName, DateTime joiningTime) : INotifyPropertyChanged {
+    public ushort Order {
+        get;
+        set {
+            if (value != field) {
+                field = value;
+                OnPropertyChanged(nameof(Order));
+            }
+        }
+    }
     public string StudentName { get; } = studentName;
     public DateTime JoiningTime { get; } = joiningTime;
+
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    protected void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 }

@@ -8,4 +8,6 @@ internal static class Globals {
     internal static readonly Guid SessionIdCharGuid = Guid.Parse("290C3E40-87EB-4177-974D-2851004B1F89");
 
     internal const string StudentNamePreferencesKey = "STD_NAME";
+    internal const string LastOpenedSessionHistoryViewPreferenceKey = "LST_SSN_VU";
+    internal const string PasswordPreferenceKey = "ADD_STD_PW";
 }

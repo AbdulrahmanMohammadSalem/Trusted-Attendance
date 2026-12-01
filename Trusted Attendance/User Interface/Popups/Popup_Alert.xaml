@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:system="clr-namespace:System;assembly=mscorlib"
+               xmlns:toolkit="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui"
+               x:Class="Trusted_Attendance.User_Interface.Popups.Popup_Alert"
+               x:TypeArguments="system:Boolean"
+               BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+               HorizontalOptions="FillAndExpand">
+
+    <VerticalStackLayout Padding="6">
+        <Label 
+            x:Name="lbl_title"
+            Style="{StaticResource PopupTitle}"
+            IsVisible="False"/>
+
+        <Label
+            x:Name="lbl_message"
+            Style="{StaticResource PopupMessage}"
+            IsVisible="False"/>
+
+        <Grid 
+            Margin="0,18,0,0"
+            x:Name="grd_buttons"
+            ColumnDefinitions="*,*">
+            
+            <Button
+                x:Name="btn_accept"
+                Grid.Column="1"
+                Style="{StaticResource PopupPrimaryButton}"
+                IsVisible="False"
+                Clicked="HandleBtnAcceptClicked"/>
+
+            <Button
+                x:Name="btn_cancel"
+                Grid.Column="0"
+                Style="{StaticResource PopupSecondaryButton}"
+                IsVisible="False"
+                Clicked="HandleBtnCancelClicked"/>
+        </Grid>
+    </VerticalStackLayout>
+</toolkit:Popup>
+    

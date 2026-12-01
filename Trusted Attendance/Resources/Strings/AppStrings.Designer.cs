@@ -61,11 +61,29 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ABOUT.
+        /// </summary>
+        internal static string about_allCaps {
+            get {
+                return ResourceManager.GetString("about_allCaps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Active Session.
         /// </summary>
         internal static string activeSession {
             get {
                 return ResourceManager.GetString("activeSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alert.
+        /// </summary>
+        internal static string alert {
+            get {
+                return ResourceManager.GetString("alert", resourceCulture);
             }
         }
         
@@ -88,11 +106,38 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to About.
+        /// </summary>
+        internal static string btn_about {
+            get {
+                return ResourceManager.GetString("btn_about", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Student.
+        /// </summary>
+        internal static string btn_addStudent {
+            get {
+                return ResourceManager.GetString("btn_addStudent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Change Your Name.
         /// </summary>
         internal static string btn_changeYourName {
             get {
                 return ResourceManager.GetString("btn_changeYourName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change Your Password.
+        /// </summary>
+        internal static string btn_changeYourPassword {
+            get {
+                return ResourceManager.GetString("btn_changeYourPassword", resourceCulture);
             }
         }
         
@@ -115,6 +160,15 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Join Another Session.
+        /// </summary>
+        internal static string btn_joinAnotherSession {
+            get {
+                return ResourceManager.GetString("btn_joinAnotherSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Join Session.
         /// </summary>
         internal static string btn_joinSession {
@@ -129,6 +183,15 @@ namespace Trusted_Attendance.Resources.Strings {
         internal static string btn_saveAndReturn {
             get {
                 return ResourceManager.GetString("btn_saveAndReturn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Session.
+        /// </summary>
+        internal static string btn_startSession {
+            get {
+                return ResourceManager.GetString("btn_startSession", resourceCulture);
             }
         }
         
@@ -187,6 +250,33 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Completed.
+        /// </summary>
+        internal static string dateCompleted {
+            get {
+                return ResourceManager.GetString("dateCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Created.
+        /// </summary>
+        internal static string dateCreated {
+            get {
+                return ResourceManager.GetString("dateCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joined.
+        /// </summary>
+        internal static string dateJoined {
+            get {
+                return ResourceManager.GetString("dateJoined", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Error.
         /// </summary>
         internal static string error {
@@ -232,11 +322,92 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to JOINED SESSIONS.
+        /// </summary>
+        internal static string joinedSessions {
+            get {
+                return ResourceManager.GetString("joinedSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joined.
+        /// </summary>
+        internal static string joiningTime {
+            get {
+                return ResourceManager.GetString("joiningTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to LAST SESSIONS.
+        /// </summary>
+        internal static string lastSessions {
+            get {
+                return ResourceManager.GetString("lastSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirm New Password:.
+        /// </summary>
+        internal static string lbl_confirmPassword {
+            get {
+                return ResourceManager.GetString("lbl_confirmPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current Password:.
+        /// </summary>
+        internal static string lbl_currentPassword {
+            get {
+                return ResourceManager.GetString("lbl_currentPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New Password.
+        /// </summary>
+        internal static string lbl_newPassword {
+            get {
+                return ResourceManager.GetString("lbl_newPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password:.
+        /// </summary>
+        internal static string lbl_password {
+            get {
+                return ResourceManager.GetString("lbl_password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Student Name:.
+        /// </summary>
+        internal static string lbl_StudentName {
+            get {
+                return ResourceManager.GetString("lbl_StudentName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Welcome.
         /// </summary>
         internal static string mainScreenTitle {
             get {
                 return ResourceManager.GetString("mainScreenTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From here you can manually add a student to the session after identifying yourself with the correct password..
+        /// </summary>
+        internal static string msg_addStudentToSession {
+            get {
+                return ResourceManager.GetString("msg_addStudentToSession", resourceCulture);
             }
         }
         
@@ -286,12 +457,20 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to We couldn&apos;t connect to the specified session.
-        ///Please try again..
+        ///   Looks up a localized string similar to We couldn&apos;t connect to the specified session. Please try again..
         /// </summary>
         internal static string msg_cannotConnectToSession {
             get {
                 return ResourceManager.GetString("msg_cannotConnectToSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From here you can change the password used to add a new student to an active session..
+        /// </summary>
+        internal static string msg_changeYourPassword {
+            get {
+                return ResourceManager.GetString("msg_changeYourPassword", resourceCulture);
             }
         }
         
@@ -323,11 +502,38 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Password confirmation doesn&apos;t match..
+        /// </summary>
+        internal static string msg_confirmPasswordMustMatch {
+            get {
+                return ResourceManager.GetString("msg_confirmPasswordMustMatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you wish to remove this student from the active session? They won&apos;t be able to rejoin from their device..
+        /// </summary>
+        internal static string msg_confirmRemoveStudentFromSession {
+            get {
+                return ResourceManager.GetString("msg_confirmRemoveStudentFromSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Please enter the name of the session you wish to create..
         /// </summary>
         internal static string msg_createNewSessionPrompt {
             get {
                 return ResourceManager.GetString("msg_createNewSessionPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The current password is incorrect..
+        /// </summary>
+        internal static string msg_currentPasswordIncorrect {
+            get {
+                return ResourceManager.GetString("msg_currentPasswordIncorrect", resourceCulture);
             }
         }
         
@@ -341,11 +547,29 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You must not leave this field empty..
+        ///   Looks up a localized string similar to Don&apos;t leave this field empty..
         /// </summary>
         internal static string msg_fieldIsRequired {
             get {
                 return ResourceManager.GetString("msg_fieldIsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password is incorrect..
+        /// </summary>
+        internal static string msg_incorrectPassword {
+            get {
+                return ResourceManager.GetString("msg_incorrectPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The name is too long..
+        /// </summary>
+        internal static string msg_nameIsTooLong {
+            get {
+                return ResourceManager.GetString("msg_nameIsTooLong", resourceCulture);
             }
         }
         
@@ -355,6 +579,78 @@ namespace Trusted_Attendance.Resources.Strings {
         internal static string msg_scanningForSessions {
             get {
                 return ResourceManager.GetString("msg_scanningForSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scanning has been resumed..
+        /// </summary>
+        internal static string msg_scanningHasBeenResumed {
+            get {
+                return ResourceManager.GetString("msg_scanningHasBeenResumed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scanning has been stopped temporarily until Bluetooth is reactivated..
+        /// </summary>
+        internal static string msg_scanningHasBeenStopped {
+            get {
+                return ResourceManager.GetString("msg_scanningHasBeenStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The session has been resumed..
+        /// </summary>
+        internal static string msg_sessionHasBeenResumed {
+            get {
+                return ResourceManager.GetString("msg_sessionHasBeenResumed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The session has been saved to history..
+        /// </summary>
+        internal static string msg_sessionHasBeenSavedToHistory {
+            get {
+                return ResourceManager.GetString("msg_sessionHasBeenSavedToHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The session has been stopped temporarily until Bluetooth is reactivated..
+        /// </summary>
+        internal static string msg_sessionHasBeenStopped {
+            get {
+                return ResourceManager.GetString("msg_sessionHasBeenStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NAME.
+        /// </summary>
+        internal static string name {
+            get {
+                return ResourceManager.GetString("name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Student never joined any session..
+        /// </summary>
+        internal static string noJoinedSessions {
+            get {
+                return ResourceManager.GetString("noJoinedSessions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No last sessions available..
+        /// </summary>
+        internal static string noLastSessionsAvailable {
+            get {
+                return ResourceManager.GetString("noLastSessionsAvailable", resourceCulture);
             }
         }
         
@@ -386,6 +682,15 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No students joined this session..
+        /// </summary>
+        internal static string noStudentsJoinedThisSession {
+            get {
+                return ResourceManager.GetString("noStudentsJoinedThisSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No students have joined yet..
         /// </summary>
         internal static string noStudentsOnline {
@@ -400,6 +705,33 @@ namespace Trusted_Attendance.Resources.Strings {
         internal static string ok {
             get {
                 return ResourceManager.GetString("ok", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joined.
+        /// </summary>
+        internal static string prt_joined {
+            get {
+                return ResourceManager.GetString("prt_joined", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joined by.
+        /// </summary>
+        internal static string prt_joinedBy {
+            get {
+                return ResourceManager.GetString("prt_joinedBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove.
+        /// </summary>
+        internal static string remove {
+            get {
+                return ResourceManager.GetString("remove", resourceCulture);
             }
         }
         
@@ -440,6 +772,15 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Session Details.
+        /// </summary>
+        internal static string sessionDetails {
+            get {
+                return ResourceManager.GetString("sessionDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SESSION NAME.
         /// </summary>
         internal static string sessionName {
@@ -467,6 +808,60 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to CREATED SESSIONS HISTORY.
+        /// </summary>
+        internal static string sessionsHistory_allCap_created {
+            get {
+                return ResourceManager.GetString("sessionsHistory_allCap_created", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JOINED SESSIONS HISTORY.
+        /// </summary>
+        internal static string sessionsHistory_allCap_joined {
+            get {
+                return ResourceManager.GetString("sessionsHistory_allCap_joined", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sessions that was created and hosted on this device..
+        /// </summary>
+        internal static string sessionsHistory_createdCaption {
+            get {
+                return ResourceManager.GetString("sessionsHistory_createdCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sessions that was joined from this device..
+        /// </summary>
+        internal static string sessionsHistory_joinedCaption {
+            get {
+                return ResourceManager.GetString("sessionsHistory_joinedCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped scanning.
+        /// </summary>
+        internal static string stoppedScanning {
+            get {
+                return ResourceManager.GetString("stoppedScanning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Student Details.
+        /// </summary>
+        internal static string studentDetails {
+            get {
+                return ResourceManager.GetString("studentDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Students.
         /// </summary>
         internal static string students {
@@ -485,6 +880,42 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to STUDENTS HISTORY.
+        /// </summary>
+        internal static string studentsHistory_allCap {
+            get {
+                return ResourceManager.GetString("studentsHistory_allCap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Students who joined sessions hosted on this device..
+        /// </summary>
+        internal static string studentsHistoryCaption {
+            get {
+                return ResourceManager.GetString("studentsHistoryCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Toggle History.
+        /// </summary>
+        internal static string toggleHistory {
+            get {
+                return ResourceManager.GetString("toggleHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total.
+        /// </summary>
+        internal static string total {
+            get {
+                return ResourceManager.GetString("total", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Try Again.
         /// </summary>
         internal static string tryAgain {
@@ -494,7 +925,7 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unknown.
+        ///   Looks up a localized string similar to &lt;Unknown&gt;.
         /// </summary>
         internal static string unknown {
             get {

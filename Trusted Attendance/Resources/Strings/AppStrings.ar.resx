@@ -145,13 +145,13 @@
     <value>من فضلك قدم الاسم الذي ترغب في استخدامه في الجلسات.</value>
   </data>
   <data name="msg_fieldIsRequired" xml:space="preserve">
-    <value>يجب عليك عدم ترك هذا الحقل فارغًا.</value>
+    <value>لا تترك هذا الحقل فارغًا.</value>
   </data>
   <data name="tryAgain" xml:space="preserve">
     <value>إعادة المحاولة</value>
   </data>
   <data name="unknown" xml:space="preserve">
-    <value>مجهول</value>
+    <value>&lt;مجهول&gt;</value>
   </data>
   <data name="msg_configureYourName" xml:space="preserve">
     <value>أدخل اسمك</value>
@@ -205,7 +205,7 @@
     <value>تنبيه</value>
   </data>
   <data name="msg_bluetoothDisabled_creating" xml:space="preserve">
-    <value>من فضلك قم بتشغيل البلوتوث حتى تنشئ جلسة.</value>
+    <value>من فضلك قم بتشغيل البلوتوث حتى تبدأ الجلسة.</value>
   </data>
   <data name="noStudentsOnline" xml:space="preserve">
     <value>لم ينضم أي طالب بعد.</value>
@@ -238,14 +238,13 @@
     <value>مرفوض</value>
   </data>
   <data name="msg_alreadyConnectedToSession" xml:space="preserve">
-    <value>أنت منضم بالفعل لهذه الجلسة.</value>
+    <value>لقد انضممت سابقًا لهذه الجلسة.</value>
   </data>
   <data name="cannotConnectToSession" xml:space="preserve">
     <value>تعذر الاتصال</value>
   </data>
   <data name="msg_cannotConnectToSession" xml:space="preserve">
-    <value>لم نستطع الاتصال بهذه الجلسة.
-حاول مرة أخرى.</value>
+    <value>لم نستطع الاتصال بهذه الجلسة، حاول مرة أخرى.</value>
   </data>
   <data name="joined" xml:space="preserve">
     <value>تم الانضمام!</value>
@@ -276,5 +275,149 @@
   </data>
   <data name="noSessionsAvailableInDb" xml:space="preserve">
     <value>ما من جلسات مسجلة.</value>
+  </data>
+  <data name="btn_joinAnotherSession" xml:space="preserve">
+    <value>الانضمام لجلسة أخرى</value>
+  </data>
+  <data name="total" xml:space="preserve">
+    <value>إجمالًا</value>
+  </data>
+  <data name="prt_joined" xml:space="preserve">
+    <value>انضم إلى</value>
+  </data>
+  <data name="studentsHistory_allCap" xml:space="preserve">
+    <value>سجل الطلاب</value>
+  </data>
+  <data name="sessionsHistory_allCap_created" xml:space="preserve">
+    <value>سجل الجلسات المنشأة</value>
+  </data>
+  <data name="sessionsHistory_allCap_joined" xml:space="preserve">
+    <value>سجل الجلسات المنضم إليها</value>
+  </data>
+  <data name="studentsHistoryCaption" xml:space="preserve">
+    <value>قائمة الطلاب الذين انضموا لجلسات من هذا الجهاز.</value>
+  </data>
+  <data name="sessionsHistory_createdCaption" xml:space="preserve">
+    <value>قائمة الجلسات التي أنشئت من هذا الجهاز.</value>
+  </data>
+  <data name="sessionsHistory_joinedCaption" xml:space="preserve">
+    <value>قائمة الجلسات التي انضممت إليها من هذا الجهاز.</value>
+  </data>
+  <data name="toggleHistory" xml:space="preserve">
+    <value>تبديل السجل</value>
+  </data>
+  <data name="dateCreated" xml:space="preserve">
+    <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="dateCompleted" xml:space="preserve">
+    <value>تاريخ الإنهاء</value>
+  </data>
+  <data name="dateJoined" xml:space="preserve">
+    <value>تاريخ الانضمام</value>
+  </data>
+  <data name="prt_joinedBy" xml:space="preserve">
+    <value>انضم إليها</value>
+  </data>
+  <data name="btn_addStudent" xml:space="preserve">
+    <value>إضافة طالب</value>
+  </data>
+  <data name="btn_changeYourPassword" xml:space="preserve">
+    <value>تغيير كلمتك السرية</value>
+  </data>
+  <data name="msg_changeYourPassword" xml:space="preserve">
+    <value>من هنا تستطيع تغيير كلمة السر المستخدمة لإضافة طالب إلى جلسة نشطة.</value>
+  </data>
+  <data name="lastSessions" xml:space="preserve">
+    <value>الجلسات السابقة</value>
+  </data>
+  <data name="noLastSessionsAvailable" xml:space="preserve">
+    <value>ما من جلسات سابقة.</value>
+  </data>
+  <data name="btn_about" xml:space="preserve">
+    <value>نبذة عن</value>
+  </data>
+  <data name="btn_startSession" xml:space="preserve">
+    <value>بدء الجلسة</value>
+  </data>
+  <data name="about_allCaps" xml:space="preserve">
+    <value>نبذة عن</value>
+  </data>
+  <data name="lbl_currentPassword" xml:space="preserve">
+    <value>كلمة السر الحالية:</value>
+  </data>
+  <data name="lbl_newPassword" xml:space="preserve">
+    <value>كلمة السر الجديدة:</value>
+  </data>
+  <data name="lbl_confirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة السر الجديدة:</value>
+  </data>
+  <data name="msg_addStudentToSession" xml:space="preserve">
+    <value>من هنا تستطيع إضافة طالب بشكل يدوي إلى الجلسة وذلك بعد إثبات هويتك بإدخال كلمة السر الصحيحة.</value>
+  </data>
+  <data name="lbl_password" xml:space="preserve">
+    <value>كلمة السر:</value>
+  </data>
+  <data name="lbl_StudentName" xml:space="preserve">
+    <value>اسم الطالب:</value>
+  </data>
+  <data name="studentDetails" xml:space="preserve">
+    <value>تفاصيل الطالب</value>
+  </data>
+  <data name="sessionDetails" xml:space="preserve">
+    <value>تفاصيل الجلسة</value>
+  </data>
+  <data name="name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="joinedSessions" xml:space="preserve">
+    <value>الجلسات التي انضم إليها</value>
+  </data>
+  <data name="noJoinedSessions" xml:space="preserve">
+    <value>.لم ينضم الطالب لأي جلسة</value>
+  </data>
+  <data name="joiningTime" xml:space="preserve">
+    <value>وقت الانضمام</value>
+  </data>
+  <data name="alert" xml:space="preserve">
+    <value>تنبيه</value>
+  </data>
+  <data name="msg_currentPasswordIncorrect" xml:space="preserve">
+    <value>كلمة السر الحالية خاطئة.</value>
+  </data>
+  <data name="msg_confirmPasswordMustMatch" xml:space="preserve">
+    <value>لا يتطابق حقل تأكيد كلمة السر</value>
+  </data>
+  <data name="msg_incorrectPassword" xml:space="preserve">
+    <value>كلمة السر خاطئة.</value>
+  </data>
+  <data name="msg_confirmRemoveStudentFromSession" xml:space="preserve">
+    <value>هل أنت متأكد من رغبتك في إزالة هذا الطالب من هذه الجلسة؟ لن يتمكن من الانضمام إليها مجددًا من جهازه.</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="noStudentsJoinedThisSession" xml:space="preserve">
+    <value>لم ينضم أي طالب لهذه الجلسة.</value>
+  </data>
+  <data name="msg_sessionHasBeenSavedToHistory" xml:space="preserve">
+    <value>تم حفظ الجلسة في السجلات.</value>
+  </data>
+  <data name="msg_sessionHasBeenResumed" xml:space="preserve">
+    <value>تم تفعيل الجلسة بعد التوقف.</value>
+  </data>
+  <data name="msg_sessionHasBeenStopped" xml:space="preserve">
+    <value>تم توقيف الجلسة مؤقتًا لحين إعادة تفعيل البلوتوث.</value>
+  </data>
+  <data name="msg_scanningHasBeenStopped" xml:space="preserve">
+    <value>تم توقيف المسح مؤقتًا لحين إعادة تفعيل البلوتوث.</value>
+  </data>
+  <data name="msg_scanningHasBeenResumed" xml:space="preserve">
+    <value>تم تفعيل المسح بعد التوقف.</value>
+  </data>
+  <data name="stoppedScanning" xml:space="preserve">
+    <value>توقف البحث</value>
+  </data>
+  <data name="msg_nameIsTooLong" xml:space="preserve">
+    <value>الاسم طويل جدًا</value>
   </data>
 </root>

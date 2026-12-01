@@ -145,13 +145,13 @@
     <value>Please provide the name you wish to use for sessions.</value>
   </data>
   <data name="msg_fieldIsRequired" xml:space="preserve">
-    <value>You must not leave this field empty.</value>
+    <value>Don't leave this field empty.</value>
   </data>
   <data name="tryAgain" xml:space="preserve">
     <value>Try Again</value>
   </data>
   <data name="unknown" xml:space="preserve">
-    <value>Unknown</value>
+    <value>&lt;Unknown&gt;</value>
   </data>
   <data name="msg_configureYourName" xml:space="preserve">
     <value>Enter Your Name</value>
@@ -244,8 +244,7 @@
     <value>Couldn't connect</value>
   </data>
   <data name="msg_cannotConnectToSession" xml:space="preserve">
-    <value>We couldn't connect to the specified session.
-Please try again.</value>
+    <value>We couldn't connect to the specified session. Please try again.</value>
   </data>
   <data name="joined" xml:space="preserve">
     <value>Joined!</value>
@@ -276,5 +275,149 @@ Please try again.</value>
   </data>
   <data name="noSessionsAvailableInDb" xml:space="preserve">
     <value>No sessions available.</value>
+  </data>
+  <data name="btn_joinAnotherSession" xml:space="preserve">
+    <value>Join Another Session</value>
+  </data>
+  <data name="total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="prt_joined" xml:space="preserve">
+    <value>Joined</value>
+  </data>
+  <data name="studentsHistory_allCap" xml:space="preserve">
+    <value>STUDENTS HISTORY</value>
+  </data>
+  <data name="sessionsHistory_allCap_created" xml:space="preserve">
+    <value>CREATED SESSIONS HISTORY</value>
+  </data>
+  <data name="sessionsHistory_allCap_joined" xml:space="preserve">
+    <value>JOINED SESSIONS HISTORY</value>
+  </data>
+  <data name="studentsHistoryCaption" xml:space="preserve">
+    <value>Students who joined sessions hosted on this device.</value>
+  </data>
+  <data name="sessionsHistory_createdCaption" xml:space="preserve">
+    <value>Sessions that was created and hosted on this device.</value>
+  </data>
+  <data name="sessionsHistory_joinedCaption" xml:space="preserve">
+    <value>Sessions that was joined from this device.</value>
+  </data>
+  <data name="toggleHistory" xml:space="preserve">
+    <value>Toggle History</value>
+  </data>
+  <data name="dateCreated" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="dateCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="dateJoined" xml:space="preserve">
+    <value>Joined</value>
+  </data>
+  <data name="prt_joinedBy" xml:space="preserve">
+    <value>Joined by</value>
+  </data>
+  <data name="btn_addStudent" xml:space="preserve">
+    <value>Add Student</value>
+  </data>
+  <data name="btn_changeYourPassword" xml:space="preserve">
+    <value>Change Your Password</value>
+  </data>
+  <data name="msg_changeYourPassword" xml:space="preserve">
+    <value>From here you can change the password used to add a new student to an active session.</value>
+  </data>
+  <data name="lastSessions" xml:space="preserve">
+    <value>LAST SESSIONS</value>
+  </data>
+  <data name="noLastSessionsAvailable" xml:space="preserve">
+    <value>No last sessions available.</value>
+  </data>
+  <data name="btn_about" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="btn_startSession" xml:space="preserve">
+    <value>Start Session</value>
+  </data>
+  <data name="about_allCaps" xml:space="preserve">
+    <value>ABOUT</value>
+  </data>
+  <data name="lbl_currentPassword" xml:space="preserve">
+    <value>Current Password:</value>
+  </data>
+  <data name="lbl_newPassword" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="lbl_confirmPassword" xml:space="preserve">
+    <value>Confirm New Password:</value>
+  </data>
+  <data name="msg_addStudentToSession" xml:space="preserve">
+    <value>From here you can manually add a student to the session after identifying yourself with the correct password.</value>
+  </data>
+  <data name="lbl_password" xml:space="preserve">
+    <value>Password:</value>
+  </data>
+  <data name="lbl_StudentName" xml:space="preserve">
+    <value>Student Name:</value>
+  </data>
+  <data name="studentDetails" xml:space="preserve">
+    <value>Student Details</value>
+  </data>
+  <data name="sessionDetails" xml:space="preserve">
+    <value>Session Details</value>
+  </data>
+  <data name="name" xml:space="preserve">
+    <value>NAME</value>
+  </data>
+  <data name="joinedSessions" xml:space="preserve">
+    <value>JOINED SESSIONS</value>
+  </data>
+  <data name="noJoinedSessions" xml:space="preserve">
+    <value>Student never joined any session.</value>
+  </data>
+  <data name="joiningTime" xml:space="preserve">
+    <value>Joined</value>
+  </data>
+  <data name="alert" xml:space="preserve">
+    <value>Alert</value>
+  </data>
+  <data name="msg_currentPasswordIncorrect" xml:space="preserve">
+    <value>The current password is incorrect.</value>
+  </data>
+  <data name="msg_confirmPasswordMustMatch" xml:space="preserve">
+    <value>Password confirmation doesn't match.</value>
+  </data>
+  <data name="msg_incorrectPassword" xml:space="preserve">
+    <value>Password is incorrect.</value>
+  </data>
+  <data name="msg_confirmRemoveStudentFromSession" xml:space="preserve">
+    <value>Are you sure you wish to remove this student from the active session? They won't be able to rejoin from their device.</value>
+  </data>
+  <data name="remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="noStudentsJoinedThisSession" xml:space="preserve">
+    <value>No students joined this session.</value>
+  </data>
+  <data name="msg_sessionHasBeenSavedToHistory" xml:space="preserve">
+    <value>The session has been saved to history.</value>
+  </data>
+  <data name="msg_sessionHasBeenResumed" xml:space="preserve">
+    <value>The session has been resumed.</value>
+  </data>
+  <data name="msg_sessionHasBeenStopped" xml:space="preserve">
+    <value>The session has been stopped temporarily until Bluetooth is reactivated.</value>
+  </data>
+  <data name="msg_scanningHasBeenStopped" xml:space="preserve">
+    <value>Scanning has been stopped temporarily until Bluetooth is reactivated.</value>
+  </data>
+  <data name="msg_scanningHasBeenResumed" xml:space="preserve">
+    <value>Scanning has been resumed.</value>
+  </data>
+  <data name="stoppedScanning" xml:space="preserve">
+    <value>Stopped scanning</value>
+  </data>
+  <data name="msg_nameIsTooLong" xml:space="preserve">
+    <value>The name is too long.</value>
   </data>
 </root>

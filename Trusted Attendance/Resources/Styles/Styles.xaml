@@ -1,10 +1,13 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <ResourceDictionary 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:Trusted_Attendance.Screens.Value_Converters">
+
+    <converters:CultureToFontSizeConverter2 x:Key="CultureToFontSize2"/>
 
     <Style TargetType="ActivityIndicator">
-        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}" />
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource White}}"/>
     </Style>
 
     <Style TargetType="IndicatorView">
@@ -385,9 +388,9 @@
     </Style>
 
     <Style TargetType="Shell" ApplyToDerivedTypes="True">
-        <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}" />
-        <Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource SecondaryDarkText}}" />
-        <Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource SecondaryDarkText}}" />
+        <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}" />
+        <Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}" />
+        <Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}" />
         <Setter Property="Shell.DisabledColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray950}}" />
         <Setter Property="Shell.UnselectedColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray200}}" />
         <Setter Property="Shell.NavBarHasShadow" Value="False" />
@@ -398,9 +401,9 @@
     </Style>
 
     <Style TargetType="NavigationPage">
-        <Setter Property="BarBackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}" />
-        <Setter Property="BarTextColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource White}}" />
-        <Setter Property="IconColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource White}}" />
+        <Setter Property="BarBackgroundColor" Value="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}" />
+        <Setter Property="BarTextColor" Value="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}" />
+        <Setter Property="IconColor" Value="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}" />
     </Style>
 
     <Style TargetType="TabbedPage">
@@ -411,29 +414,22 @@
     </Style>
 
     <!-- Student profile -->
-    <Style x:Key="ProfileCardStyle"
-       TargetType="Border">
-        <Setter Property="BackgroundColor"
-            Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Header_Dark}}"/>
-        <Setter Property="Stroke"
-            Value="{AppThemeBinding Light={StaticResource Border_Light}, Dark={StaticResource Border_Dark}}"/>
-        <Setter Property="StrokeThickness"
-            Value="1"/>
+    <Style x:Key="PageTitleCardStyle" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Header_Dark}}"/>
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Border_Light}, Dark={StaticResource Border_Dark}}"/>
+        <Setter Property="StrokeThickness" Value="1"/>
         <Setter Property="StrokeShape">
             <Setter.Value>
                 <RoundRectangle CornerRadius="28"/>
             </Setter.Value>
         </Setter>
-        <Setter Property="Padding"
-            Value="22"/>
+        <Setter Property="Padding" Value="22"/>
     </Style>
 
     <!-- Primary action -->
-    <Style x:Key="CreateButtonStyle" TargetType="Button">
-        <Setter Property="HeightRequest"
-            Value="76"/>
-        <Setter Property="CornerRadius"
-            Value="22"/>
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="HeightRequest" Value="76"/>
+        <Setter Property="CornerRadius" Value="22"/>
         <Setter Property="Background">
             <Setter.Value>
                 <LinearGradientBrush StartPoint="0,0"
@@ -445,40 +441,27 @@
                 </LinearGradientBrush>
             </Setter.Value>
         </Setter>
-        <Setter Property="TextColor"
-            Value="#FFFFFF"/>
-        <Setter Property="FontSize"
-            Value="17"/>
-        <Setter Property="FontAttributes"
-            Value="Bold"/>
-        <Setter Property="Padding"
-            Value="22,0"/>
-        <Setter Property="HorizontalOptions"
-            Value="Fill"/>
+        <Setter Property="TextColor" Value="#FFFFFF"/>
+        <Setter Property="FontSize" Value="17"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="Padding" Value="22,0"/>
+        <Setter Property="HorizontalOptions" Value="Fill"/>
+        <Setter Property="LineBreakMode" Value="WordWrap"/>
     </Style>
 
     <!-- Secondary action -->
-    <Style x:Key="JoinButtonStyle" TargetType="Button">
-        <Setter Property="HeightRequest"
-            Value="76"/>
-        <Setter Property="CornerRadius"
-            Value="22"/>
-        <Setter Property="BackgroundColor"
-            Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Secondary_Dark}}"/>
-        <Setter Property="BorderColor"
-            Value="{AppThemeBinding Light=#C9E1D0, Dark=#355540}"/>
-        <Setter Property="BorderWidth"
-            Value="1"/>
-        <Setter Property="TextColor"
-            Value="{AppThemeBinding Light=#22663D, Dark=#A7E4BA}"/>
-        <Setter Property="FontSize"
-            Value="17"/>
-        <Setter Property="FontAttributes"
-            Value="Bold"/>
-        <Setter Property="Padding"
-            Value="22,0"/>
-        <Setter Property="HorizontalOptions"
-            Value="Fill"/>
+    <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+        <Setter Property="HeightRequest" Value="76"/>
+        <Setter Property="CornerRadius" Value="22"/>
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Secondary_Dark}}"/>
+        <Setter Property="BorderColor" Value="{AppThemeBinding Light=#C9E1D0, Dark=#355540}"/>
+        <Setter Property="BorderWidth" Value="1"/>
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=#22663D, Dark=#A7E4BA}"/>
+        <Setter Property="FontSize" Value="17"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="Padding" Value="22,0"/>
+        <Setter Property="HorizontalOptions" Value="Fill"/>
+        <Setter Property="LineBreakMode" Value="WordWrap"/>
     </Style>
 
     <!-- History action -->
@@ -492,15 +475,88 @@
         <Setter Property="BorderWidth" Value="0"/>
         <Setter Property="HorizontalOptions" Value="Fill"/>
         <Setter Property="MaximumWidthRequest" Value="440"/>
+        <Setter Property="LineBreakMode" Value="WordWrap"/>
     </Style>
     
-    <!-- Empty collection -->
+    <!-- Empty collection label -->
     <Style x:Key="EmptyCollectionStyle" TargetType="Label">
         <Setter Property="FontSize" Value="16"/>
         <Setter Property="FontAttributes" Value="Bold"/>
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource EmptyCollection_Light}, Dark={StaticResource EmptyCollection_Dark}}"/>
         <Setter Property="HorizontalTextAlignment" Value="Center"/>
         <Setter Property="HorizontalOptions" Value="Center"/>
+        <Setter Property="VerticalOptions" Value="Center"/>
+    </Style>
+
+    <!-- Badge -->
+    <Style x:Key="Badge" TargetType="Border">
+        <Setter Property="Padding" Value="11,6"/>
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Badge_Light}, Dark={StaticResource Badge_Dark}}"/>
+        <Setter Property="StrokeThickness" Value="0"/>
+        <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+    </Style>
+
+    <!-- Badge text -->
+    <Style x:Key="BadgeText" TargetType="Label">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource BadgeText_Light}, Dark={StaticResource BadgeText_Dark}}"/>
+        <Setter Property="VerticalOptions" Value="Center"/>
+    </Style>
+    
+    <!-- Popup title -->
+    <Style x:Key="PopupTitle" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="17"/>
+        <Setter Property="HorizontalOptions" Value="Start"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    
+    <!-- Popup message -->
+    <Style x:Key="PopupMessage" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource CollectionSecondaryText_Light}, Dark={StaticResource CollectionSecondaryText_Dark}}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    
+    <!-- Popup separator -->
+    <Style x:Key="PopupSeparator" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1"/>
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource Border_Light}, Dark={StaticResource Border_Dark}}"/>
+        <Setter Property="Margin" Value="0,0,0,24"/>
+    </Style>
+    
+    <!-- Popup entry label -->
+    <Style x:Key="PopupEntryLabel" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="Margin" Value="0,0,0,-8"/>
+    </Style>
+    
+    <!-- Popup primary button -->
+    <Style x:Key="PopupPrimaryButton" TargetType="Button">
+        <Setter Property="HorizontalOptions" Value="End"/>
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="CornerRadius" Value="22"/>
+        <Setter Property="Margin" Value="10, 10, 10, 4"/>
+        <Setter Property="HorizontalOptions" Value="Fill"/>
+    </Style>
+
+    <!-- Popup secondary button -->
+    <Style x:Key="PopupSecondaryButton" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Margin" Value="10, 10, 10, 4"/>
+        <Setter Property="HeightRequest" Value="0"/>
+    </Style>
+    
+    <!-- Page identity mark -->
+    <Style x:Key="PageIdentityMark" TargetType="Border">
+        <Setter Property="WidthRequest" Value="60"/>
+        <Setter Property="HeightRequest" Value="60"/>
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource IdentityMarkBackground_Light}, Dark={StaticResource IdentityMarkBackground_Dark}}"/>
+        <Setter Property="StrokeThickness" Value="0"/>
+        <Setter Property="StrokeShape" Value="RoundRectangle 21"/>
         <Setter Property="VerticalOptions" Value="Center"/>
     </Style>
 </ResourceDictionary>

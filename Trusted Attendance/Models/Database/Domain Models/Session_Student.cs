@@ -12,4 +12,7 @@ public class Session_Student {
 
     [Column(nameof(StudentId))]
     public ushort StudentId { get; set; }
+
+    [Column(nameof(JoiningDate))]
+    public DateTime JoiningDate { get; set; }
 }

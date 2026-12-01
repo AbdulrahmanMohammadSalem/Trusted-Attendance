@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui"
+               xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
+               xmlns:system="clr-namespace:System;assembly=mscorlib"
+               xmlns:local="clr-namespace:Trusted_Attendance.User_Interface.Other_Components"
+               x:Class="Trusted_Attendance.User_Interface.Popups.Popup_AddStudent"
+               x:TypeArguments="system:String"
+               BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
+               HorizontalOptions="FillAndExpand">
+    
+    <VerticalStackLayout Padding="6">
+        <Label 
+            Text="{x:Static strings:AppStrings.btn_addStudent}"
+            Style="{StaticResource PopupTitle}"/>
+
+        <Label
+            Text="{x:Static strings:AppStrings.msg_addStudentToSession}"
+            Style="{StaticResource PopupMessage}"/>
+
+        <BoxView Style="{StaticResource PopupSeparator}"/>
+
+        <Label
+            Text="{x:Static strings:AppStrings.lbl_StudentName}"
+            Style="{StaticResource PopupEntryLabel}"/>
+
+        <local:ValidatedEntry 
+            x:Name="txt_studentName"
+            Margin="0,0,0,12"
+            ReturnType="Next"/>
+        
+        <Label
+            Text="{x:Static strings:AppStrings.lbl_password}"
+            Style="{StaticResource PopupEntryLabel}"/>
+
+        <local:ValidatedEntry 
+            x:Name="txt_password"
+            IsPassword="True"
+            Keyboard="Password"
+            FlowDirection="LeftToRight"
+            Margin="0,0,0,18"/>
+
+        <Grid ColumnDefinitions="*,*">
+            <Button
+                x:Name="btn_confirm"
+                Grid.Column="1"
+                Text="{x:Static strings:AppStrings.confirm}"
+                Style="{StaticResource PopupPrimaryButton}"
+                Clicked="HandleBtnConfirmClicked"/>
+
+            <Button
+                x:Name="btn_cancel"
+                Grid.Column="0"
+                Text="{x:Static strings:AppStrings.cancel}"
+                Style="{StaticResource PopupSecondaryButton}"
+                Clicked="HandleBtnCancelClicked"/>
+        </Grid>
+    </VerticalStackLayout>
+</toolkit:Popup>
+    
