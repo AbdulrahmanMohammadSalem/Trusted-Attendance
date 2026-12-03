@@ -104,7 +104,7 @@
                                 Margin="0,5">
 
                                 <Label
-                                    Text="{Binding Dto.StudentId}"
+                                    Text="{Binding Order}"
                                     FontSize="14"
                                     FontAttributes="Bold"
                                     TextColor="{AppThemeBinding Light={StaticResource Accent_Light}, Dark={StaticResource Accent_Dark}}"

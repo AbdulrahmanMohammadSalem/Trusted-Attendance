@@ -22,7 +22,7 @@ public partial class Page_StudentsHistory : ContentPage {
     }
 
     private async void HandleStudentsCollectionSelectionChanged(object sender, SelectionChangedEventArgs e) {
-        var selectedStudent = (StudentDto) lst_students.SelectedItem;
+        var selectedStudent = (OrderedDto<StudentDto>) lst_students.SelectedItem;
 
         if (selectedStudent is null)
             return;
@@ -30,6 +30,6 @@ public partial class Page_StudentsHistory : ContentPage {
         lst_students.SelectedItem = null;
 
         if (Parent is Page_ShowAllHistory parent)
-            await parent.NavigateTo(new Page_StudentDetails(selectedStudent, _dbService));
+            await parent.NavigateTo(new Page_StudentDetails(selectedStudent.Dto, _dbService));
     }
 }

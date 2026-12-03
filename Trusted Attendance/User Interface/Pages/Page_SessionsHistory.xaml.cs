@@ -62,7 +62,7 @@ public partial class Page_SessionsHistory : ContentPage {
     }
 
     private async void HandleSessionsCollectionSelectionChanged(object sender, SelectionChangedEventArgs e) {
-        var selectedSession = (SessionDto) lst_sessions.SelectedItem;
+        var selectedSession = (OrderedDto<SessionDto>) lst_sessions.SelectedItem;
 
         if (selectedSession is null)
             return;
@@ -70,6 +70,6 @@ public partial class Page_SessionsHistory : ContentPage {
         lst_sessions.SelectedItem = null;
 
         if (Parent is Page_ShowAllHistory parent)
-            await parent.NavigateTo(new Page_SessionDetails(selectedSession, _dbService));
+            await parent.NavigateTo(new Page_SessionDetails(selectedSession.Dto, _dbService));
     }
 }
