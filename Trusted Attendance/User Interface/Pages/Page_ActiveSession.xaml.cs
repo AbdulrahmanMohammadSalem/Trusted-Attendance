@@ -1,6 +1,7 @@
 using CommunityToolkit.Maui.Extensions;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.Diagnostics;
 using System.Windows.Input;
 using Trusted_Attendance.Models;
 using Trusted_Attendance.Models.Bluetooth_Models;
@@ -28,10 +29,9 @@ public partial class Page_ActiveSession : ContentPage {
         _dbService = dbService;
 
         CollectionItemLongPressCommand = new Command<StudentViewModel>(async item => await HandleCollectionItemLongPressAsync(item));
-        
-        _broadcasterService.StudentIdentified += HandleStudentIdentified;
-        _broadcasterService.BluetoothStateChanged += HandleBluetoothStateChanged;
-        
+
+        AttachServiceEvents();
+
         InitializeComponent();
 
         _joinedStudents.CollectionChanged += OnItemsChanged;
@@ -42,22 +42,40 @@ public partial class Page_ActiveSession : ContentPage {
 		});
 	}
 
+    // The broadcaster is a singleton that outlives this page, so the page must unsubscribe when it is really left,
+    // otherwise every finished session leaves a dead page handling events.
+    private void AttachServiceEvents() {
+        DetachServiceEvents();
+        _broadcasterService.StudentIdentified += HandleStudentIdentified;
+        _broadcasterService.BluetoothStateChanged += HandleBluetoothStateChanged;
+    }
+
+    private void DetachServiceEvents() {
+        _broadcasterService.StudentIdentified -= HandleStudentIdentified;
+        _broadcasterService.BluetoothStateChanged -= HandleBluetoothStateChanged;
+    }
+
     private async void HandleBluetoothStateChanged(object sender, bool active) {
-        if (active) {
-            border_identityMark.BackgroundColor = AppHelpers.PageIdentityMarkBackgroundColor;
-            imgIdentityTint.TintColor = lbl_pageTitle.TextColor = AppHelpers.AccentColor;
-            lbl_sessionTitle.TextColor = AppHelpers.MainTextColor;
-            border_onlineStudents.BackgroundColor = AppHelpers.BadgeColor;
-            lbl_joinedStudentsCount.TextColor = AppHelpers.BadgeTextColor;
-            boxView_onlineStudentsDot.Color = AppHelpers.BadgeDotColor;
+        try {
+            if (active) {
+                border_identityMark.BackgroundColor = AppHelpers.PageIdentityMarkBackgroundColor;
+                imgIdentityTint.TintColor = lbl_pageTitle.TextColor = AppHelpers.AccentColor;
+                lbl_sessionTitle.TextColor = AppHelpers.MainTextColor;
+                border_onlineStudents.BackgroundColor = AppHelpers.BadgeColor;
+                lbl_joinedStudentsCount.TextColor = AppHelpers.BadgeTextColor;
+                boxView_onlineStudentsDot.Color = AppHelpers.BadgeDotColor;
 
-            await AppHelpers.MakeSnackbar(AppStrings.msg_sessionHasBeenResumed);
+                await AppHelpers.MakeSnackbar(AppStrings.msg_sessionHasBeenResumed);
+            }
+            else {
+                border_identityMark.BackgroundColor = border_onlineStudents.BackgroundColor = AppHelpers.DangerBackgroundColor;
+                imgIdentityTint.TintColor = lbl_pageTitle.TextColor = lbl_joinedStudentsCount.TextColor = boxView_onlineStudentsDot.Color = lbl_sessionTitle.TextColor = AppHelpers.DangerTextColor;
+
+                await AppHelpers.MakeSnackbar(AppStrings.msg_sessionHasBeenStopped);
+            }
         }
-        else {
-            border_identityMark.BackgroundColor = border_onlineStudents.BackgroundColor = AppHelpers.DangerBackgroundColor;
-            imgIdentityTint.TintColor = lbl_pageTitle.TextColor = lbl_joinedStudentsCount.TextColor = boxView_onlineStudentsDot.Color = lbl_sessionTitle.TextColor = AppHelpers.DangerTextColor;
-
-            await AppHelpers.MakeSnackbar(AppStrings.msg_sessionHasBeenStopped);
+        catch (Exception ex) {
+            Debug.WriteLine($"[ActiveSession] Updating the Bluetooth state UI failed: {ex}");
         }
     }
 
@@ -71,7 +89,8 @@ public partial class Page_ActiveSession : ContentPage {
         }
     }
 
-    private async void HandleStudentIdentified(object sender, string studentName) {
+    // Raised on the main thread by the broadcaster (it also contains exceptions thrown here).
+    private void HandleStudentIdentified(object sender, string studentName) {
         _joinedStudents.Add(new StudentViewModel(studentName, DateTime.Now));
         lbl_joinedStudentsCount.Text = _joinedStudents.Count.ToString();
         lbl_noStudentsOnline.IsVisible = false;
@@ -85,17 +104,31 @@ public partial class Page_ActiveSession : ContentPage {
     protected override async void OnNavigatedTo(NavigatedToEventArgs args) {
         base.OnNavigatedTo(args);
 
-        if (_popupShown) {
-            _popupShown = false;
-            return;
-        }
+        try {
+            if (_popupShown) {
+                _popupShown = false;
+                return;
+            }
 
-        if (await _broadcasterService.EnsurePermissionsAsync())
-            await Task.Run(async () => await _broadcasterService.InitiateAfterPermissionsAsync(SessionName));
-        else {
+            AttachServiceEvents();
+
+            if (await _broadcasterService.EnsurePermissionsAsync()) {
+                try {
+                    await Task.Run(async () => await _broadcasterService.InitiateAfterPermissionsAsync(SessionName));
+                    return;
+                }
+                catch (Exception ex) {
+                    Debug.WriteLine($"[ActiveSession] Starting the session failed: {ex}");
+                }
+            }
+
             _popupShown = true;
+            DetachServiceEvents();
             await Shell.Current.ShowPopupAsync(new Popup_Alert(AppStrings.alert, AppStrings.msg_bluetoothAccessIsRequired, AppStrings.ok), AppHelpers.PopupOptions);
             await Shell.Current.GoToAsync("../..");
+        }
+        catch (Exception ex) {
+            Debug.WriteLine($"[ActiveSession] OnNavigatedTo failed: {ex}");
         }
     }
 
@@ -107,27 +140,39 @@ public partial class Page_ActiveSession : ContentPage {
     }
 
     private async void HandleBackArrowClick() {
-        _popupShown = true;
+        try {
+            _popupShown = true;
 
-		if (!(await Shell.Current.ShowPopupAsync<bool>(new Popup_Alert(AppStrings.cancelSession, AppStrings.msg_cancelSessionConfirm, AppStrings.cancelSession, AppStrings.returnToSession), AppHelpers.PopupOptions)).Result)
-			return;
+            if (!(await Shell.Current.ShowPopupAsync<bool>(new Popup_Alert(AppStrings.cancelSession, AppStrings.msg_cancelSessionConfirm, AppStrings.cancelSession, AppStrings.returnToSession), AppHelpers.PopupOptions)).Result)
+                return;
 
-        // Session cancellation logic:
-        await _broadcasterService.TerminateAsync();
-		await Shell.Current.GoToAsync("../..");
+            // Session cancellation logic:
+            await _broadcasterService.TerminateAsync();
+            DetachServiceEvents();
+            await Shell.Current.GoToAsync("../..");
+        }
+        catch (Exception ex) {
+            Debug.WriteLine($"[ActiveSession] Cancelling the session failed: {ex}");
+        }
 	}
 
     private async void HandleBtnCloseClicked(object sender, EventArgs e) {
-        _popupShown = true;
+        try {
+            _popupShown = true;
 
-        if (!(await Shell.Current.ShowPopupAsync<bool>(new Popup_Alert(AppStrings.confirm, AppStrings.msg_completeSessionConfirm, AppStrings.complete, AppStrings.cancel), AppHelpers.PopupOptions)).Result)
-            return;
+            if (!(await Shell.Current.ShowPopupAsync<bool>(new Popup_Alert(AppStrings.confirm, AppStrings.msg_completeSessionConfirm, AppStrings.complete, AppStrings.cancel), AppHelpers.PopupOptions)).Result)
+                return;
 
-        // Session completion logic:
-        await _broadcasterService.TerminateAsync();
-        await _dbService.SaveCreatedSessionAsync(GetCreatedSessionDto(), GetJoinedStudentsDtos());
-        await Shell.Current.GoToAsync("../..");
-        await AppHelpers.MakeSnackbar(AppStrings.msg_sessionHasBeenSavedToHistory);
+            // Session completion logic:
+            await _broadcasterService.TerminateAsync();
+            DetachServiceEvents();
+            await _dbService.SaveCreatedSessionAsync(GetCreatedSessionDto(), GetJoinedStudentsDtos());
+            await Shell.Current.GoToAsync("../..");
+            await AppHelpers.MakeSnackbar(AppStrings.msg_sessionHasBeenSavedToHistory);
+        }
+        catch (Exception ex) {
+            Debug.WriteLine($"[ActiveSession] Completing the session failed: {ex}");
+        }
     }
 
     private Dictionary<StudentDto, DateTime> GetJoinedStudentsDtos() => _joinedStudents.ToDictionary(
@@ -143,14 +188,19 @@ public partial class Page_ActiveSession : ContentPage {
     };
 
     private async void HandleBtnAddStudentClicked(object sender, TappedEventArgs e) {
-        _popupShown = true;
+        try {
+            _popupShown = true;
 
-        var popupResult = await Shell.Current.ShowPopupAsync<string>(new Popup_AddStudent(), AppHelpers.PopupOptions);
+            var popupResult = await Shell.Current.ShowPopupAsync<string>(new Popup_AddStudent(), AppHelpers.PopupOptions);
 
-        if (popupResult.Result is not null) {
-            _joinedStudents.Add(new StudentViewModel(popupResult.Result, DateTime.Now));
-            lbl_joinedStudentsCount.Text = _joinedStudents.Count.ToString();
-            lbl_noStudentsOnline.IsVisible = false;
+            if (popupResult.Result is not null) {
+                _joinedStudents.Add(new StudentViewModel(popupResult.Result, DateTime.Now));
+                lbl_joinedStudentsCount.Text = _joinedStudents.Count.ToString();
+                lbl_noStudentsOnline.IsVisible = false;
+            }
+        }
+        catch (Exception ex) {
+            Debug.WriteLine($"[ActiveSession] Adding a student failed: {ex}");
         }
     }
 

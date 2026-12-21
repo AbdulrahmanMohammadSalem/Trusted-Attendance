@@ -26,6 +26,8 @@ namespace Trusted_Attendance {
                 .AddSingleton<IBluetoothStatus, BluetoothStatus>()
                 .AddSingleton<LocalDbService>()
                 .AddBluetoothServices();
+
+            BluetoothGlobalExceptionHandler.Register();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
