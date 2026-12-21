@@ -420,4 +420,10 @@
   <data name="msg_nameIsTooLong" xml:space="preserve">
     <value>الاسم طويل جدًا</value>
   </data>
+  <data name="copyNames" xml:space="preserve">
+    <value>نسخ الأسماء</value>
+  </data>
+  <data name="msg_copiedToClipboard" xml:space="preserve">
+    <value>تم النسخ في الحافظة.</value>
+  </data>
 </root>

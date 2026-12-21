@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             xmlns:converters="clr-namespace:Trusted_Attendance.Screens.Value_Converters"
+             xmlns:converters="clr-namespace:Trusted_Attendance.User_Interface.Value_Converters"
              x:Class="Trusted_Attendance.User_Interface.Pages.Page_SessionsHistory"
              Title="Page_SessionHistory"
              Shell.BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
@@ -16,6 +16,8 @@
     </ContentPage.Resources>
     
     <Grid RowDefinitions="Auto,*">
+        
+        <!-- Header -->
         <Border 
             Grid.Row="0"
             Style="{StaticResource PageTitleCardStyle}"
@@ -140,9 +142,7 @@
                                     Text="{Binding Dto.SessionName}"
                                     FontSize="14"
                                     FontAttributes="Bold"
-                                    TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"
-                                    LineBreakMode="TailTruncation"
-                                    MaxLines="1"/>
+                                    TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"/>
 
                                 <Label
                                     x:Name="lbl_sessionSecondaryText"

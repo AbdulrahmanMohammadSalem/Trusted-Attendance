@@ -34,13 +34,13 @@ public partial class Popup_ChangeYourName : Popup<string> {
         
         if (string.IsNullOrWhiteSpace(studentName)) {
             txt_newName.HasError = true;
-            await AppHelpers.MakeToast(AppStrings.msg_fieldIsRequired);
+            await AppHelpers.MakeToastAsync(AppStrings.msg_fieldIsRequired);
             return;
         }
 
         if (Encoding.UTF8.GetBytes(studentName).Length > 180) {
             txt_newName.HasError = true;
-            await AppHelpers.MakeToast(AppStrings.msg_nameIsTooLong);
+            await AppHelpers.MakeToastAsync(AppStrings.msg_nameIsTooLong);
             return;
         }
 

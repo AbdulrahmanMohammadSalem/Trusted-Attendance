@@ -22,13 +22,13 @@ public partial class Popup_ChangeYourPassword : Popup {
 
         if (!actualCurrentPassword.Equals(txt_currentPassword.Text ?? string.Empty)) {
             txt_currentPassword.HasError = true;
-            await AppHelpers.MakeToast(AppStrings.msg_currentPasswordIncorrect);
+            await AppHelpers.MakeToastAsync(AppStrings.msg_currentPasswordIncorrect);
             return;
         }
 
         if (!confirmPassword.Equals(newPassword)) {
             txt_confirmPassword.HasError = true;
-            await AppHelpers.MakeToast(AppStrings.msg_confirmPasswordMustMatch);
+            await AppHelpers.MakeToastAsync(AppStrings.msg_confirmPasswordMustMatch);
             return;
         }
 

@@ -19,9 +19,9 @@ public partial class Page_StudentDetails : ContentPage {
     protected override async void OnNavigatedTo(NavigatedToEventArgs args) {
         base.OnNavigatedTo(args);
 
-        var allSessions = (await _dbService.GetAllSessionsJoinedByAsync(_studentInfo.StudentId)).ToArray();
+        var allSessions = await _dbService.GetAllSessionsJoinedByAsync(_studentInfo.StudentId);
         
-        lbl_noSessionsAvailable.IsVisible = allSessions.Length == 0;
+        lbl_noSessionsAvailable.IsVisible = allSessions.Count == 0;
         lst_joinedSessions.ItemsSource = allSessions;
     }
 }

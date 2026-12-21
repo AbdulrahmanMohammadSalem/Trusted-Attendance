@@ -80,6 +80,16 @@ public sealed partial class DiscoveredSessionFrontend(byte order, int sessionId,
         }
     } = signalStrength;
 
+    public bool IsConnecting {
+        get;
+        set {
+            if (value != field) {
+                field = value;
+                OnPropertyChanged(nameof(IsConnecting));
+            }
+        }
+    } = false;
+
     public static implicit operator DiscoveredSessionFrontend(int sessionId) => new(default, sessionId, default, default, default, default);
 }
 

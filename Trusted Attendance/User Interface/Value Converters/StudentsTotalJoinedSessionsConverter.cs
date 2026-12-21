@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using Trusted_Attendance.Resources.Strings;
 
-namespace Trusted_Attendance.Screens.Value_Converters;
+namespace Trusted_Attendance.User_Interface.Value_Converters;
 
 public sealed class StudentsTotalJoinedSessionsConverter : IValueConverter {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => $"{AppStrings.prt_joined} {GetTheRest((ushort) value)}.";

@@ -1,13 +1,17 @@
 using System.Globalization;
+using System.Text;
 using Trusted_Attendance.Models.Database;
 using Trusted_Attendance.Models.Database.Domain_Models;
+using Trusted_Attendance.Models.View_Models;
 using Trusted_Attendance.Resources.Strings;
+using Trusted_Attendance.User_Interface.Other_Components;
 
 namespace Trusted_Attendance.User_Interface.Pages;
 
 public partial class Page_SessionDetails : ContentPage {
     private readonly SessionDto _sessionInfo;
     private readonly LocalDbService _dbService;
+    private IEnumerable<CompoundStudentDto> _allJoinedStudents;
 
     public Page_SessionDetails(SessionDto session, LocalDbService dbService) {
 		InitializeComponent();
@@ -38,10 +42,10 @@ public partial class Page_SessionDetails : ContentPage {
         base.OnNavigatedTo(args);
 
         if (_sessionInfo.CreationState == SessionDto.SessionCreationState.Hosted) {
-            var allJoinedStudents = await _dbService.GetAllJoinedStudentsAsync(_sessionInfo.SessionId);
+            _allJoinedStudents = await _dbService.GetAllJoinedStudentsAsync(_sessionInfo.SessionId);
 
-            lst_joinedStudents.ItemsSource = allJoinedStudents;
-            lbl_noStudentsAvailable.IsVisible = !allJoinedStudents.Any();
+            lst_joinedStudents.ItemsSource = _allJoinedStudents;
+            lbl_noStudentsAvailable.IsVisible = !_allJoinedStudents.Any();
         }
     }
 
@@ -62,5 +66,19 @@ public partial class Page_SessionDetails : ContentPage {
             return "No students";
 
         return $"{totalStudents} student{(totalStudents > 1 ? "s in total" : "in total")}";
+    }
+
+    private async void HandleBtnCopyNamesClicked(object sender, TappedEventArgs e) {
+        if (!_allJoinedStudents.Any())
+            return;
+
+        char sep = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar") ? '-' : '.';
+        var builder = new StringBuilder();
+
+        foreach (var dto in _allJoinedStudents)
+            builder.AppendLine($"{dto.Order}{sep} {dto.StudentInfo.StudentName}");
+
+        await Clipboard.Default.SetTextAsync(builder.ToString());
+        await AppHelpers.MakeToastAsync(AppStrings.msg_copiedToClipboard);
     }
 }

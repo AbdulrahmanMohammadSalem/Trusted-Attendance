@@ -58,7 +58,7 @@ public partial class Page_CreateSession : ContentPage {
         
         if (sessionName.Equals(string.Empty)) {
             txt_enterSessionName.HasError = true;
-            await AppHelpers.MakeToast(AppStrings.msg_fieldIsRequired);
+            await AppHelpers.MakeToastAsync(AppStrings.msg_fieldIsRequired);
         }
         else if (!await _bluetoothStatus.IsEnabledAsync()) {
             _popupShown = true;

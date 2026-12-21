@@ -65,13 +65,13 @@ public partial class Page_ActiveSession : ContentPage {
                 lbl_joinedStudentsCount.TextColor = AppHelpers.BadgeTextColor;
                 boxView_onlineStudentsDot.Color = AppHelpers.BadgeDotColor;
 
-                await AppHelpers.MakeSnackbar(AppStrings.msg_sessionHasBeenResumed);
+                await AppHelpers.MakeSnackbarAsync(AppStrings.msg_sessionHasBeenResumed);
             }
             else {
                 border_identityMark.BackgroundColor = border_onlineStudents.BackgroundColor = AppHelpers.DangerBackgroundColor;
                 imgIdentityTint.TintColor = lbl_pageTitle.TextColor = lbl_joinedStudentsCount.TextColor = boxView_onlineStudentsDot.Color = lbl_sessionTitle.TextColor = AppHelpers.DangerTextColor;
 
-                await AppHelpers.MakeSnackbar(AppStrings.msg_sessionHasBeenStopped);
+                await AppHelpers.MakeSnackbarAsync(AppStrings.msg_sessionHasBeenStopped);
             }
         }
         catch (Exception ex) {
@@ -168,7 +168,7 @@ public partial class Page_ActiveSession : ContentPage {
             DetachServiceEvents();
             await _dbService.SaveCreatedSessionAsync(GetCreatedSessionDto(), GetJoinedStudentsDtos());
             await Shell.Current.GoToAsync("../..");
-            await AppHelpers.MakeSnackbar(AppStrings.msg_sessionHasBeenSavedToHistory);
+            await AppHelpers.MakeSnackbarAsync(AppStrings.msg_sessionHasBeenSavedToHistory);
         }
         catch (Exception ex) {
             Debug.WriteLine($"[ActiveSession] Completing the session failed: {ex}");

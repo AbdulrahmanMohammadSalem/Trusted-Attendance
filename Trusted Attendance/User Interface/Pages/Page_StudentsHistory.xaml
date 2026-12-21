@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             xmlns:converters="clr-namespace:Trusted_Attendance.Screens.Value_Converters"
+             xmlns:converters="clr-namespace:Trusted_Attendance.User_Interface.Value_Converters"
              x:Class="Trusted_Attendance.User_Interface.Pages.Page_StudentsHistory"
              Title="Page_StudentHistory"
              Shell.BackgroundColor="{AppThemeBinding Light={StaticResource Background_Light}, Dark={StaticResource Background_Dark}}"
@@ -126,17 +126,13 @@
                                     Text="{Binding Dto.StudentName}"
                                     FontSize="14"
                                     FontAttributes="Bold"
-                                    TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"
-                                    LineBreakMode="TailTruncation"
-                                    MaxLines="1"/>
+                                    TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"/>
 
                                 <Label
                                     Grid.Row="1"
                                     Text="{Binding Dto.TotalJoinedSessions, Converter={StaticResource StudentsTotalJoinedSessions}, StringFormat='🔸{0}'}"
                                     FontSize="11"
-                                    TextColor="{AppThemeBinding Light={StaticResource CollectionSecondaryText_Light}, Dark={StaticResource CollectionSecondaryText_Dark}}"
-                                    LineBreakMode="TailTruncation"
-                                    MaxLines="1"/>
+                                    TextColor="{AppThemeBinding Light={StaticResource CollectionSecondaryText_Light}, Dark={StaticResource CollectionSecondaryText_Dark}}"/>
                             </Grid>
 
                             <!-- Bottom separator -->

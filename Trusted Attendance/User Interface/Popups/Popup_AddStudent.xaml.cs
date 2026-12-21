@@ -21,7 +21,7 @@ public partial class Popup_AddStudent : Popup<string> {
 
         if (studentName.Equals(string.Empty)) {
             txt_studentName.HasError = true;
-            await AppHelpers.MakeToast(AppStrings.msg_fieldIsRequired);
+            await AppHelpers.MakeToastAsync(AppStrings.msg_fieldIsRequired);
             return;
         }
 
@@ -29,7 +29,7 @@ public partial class Popup_AddStudent : Popup<string> {
 
         if (!currentPassword.Equals(txt_password.Text ?? string.Empty)) {
             txt_password.HasError = true;
-            await AppHelpers.MakeToast(AppStrings.msg_incorrectPassword);
+            await AppHelpers.MakeToastAsync(AppStrings.msg_incorrectPassword);
             return;
         }
 

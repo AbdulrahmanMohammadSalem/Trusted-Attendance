@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:strings="clr-namespace:Trusted_Attendance.Resources.Strings"
-             xmlns:converters="clr-namespace:Trusted_Attendance.Screens.Value_Converters"
+             xmlns:converters="clr-namespace:Trusted_Attendance.User_Interface.Value_Converters"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="Trusted_Attendance.User_Interface.Pages.Page_StudentDetails"
              Title="{x:Static strings:AppStrings.studentDetails}"
@@ -136,9 +136,7 @@
                                         Text="{Binding SessionInfo.SessionName}"
                                         FontSize="14"
                                         FontAttributes="Bold"
-                                        TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"
-                                        LineBreakMode="TailTruncation"
-                                        MaxLines="1"/>
+                                        TextColor="{AppThemeBinding Light={StaticResource MainText_Light}, Dark={StaticResource MainText_Dark}}"/>
 
                                     <Label
                                         Grid.Row="1"

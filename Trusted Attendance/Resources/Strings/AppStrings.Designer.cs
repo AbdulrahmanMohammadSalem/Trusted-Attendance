@@ -250,6 +250,15 @@ namespace Trusted_Attendance.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copy Names.
+        /// </summary>
+        internal static string copyNames {
+            get {
+                return ResourceManager.GetString("copyNames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Completed.
         /// </summary>
         internal static string dateCompleted {
@@ -516,6 +525,15 @@ namespace Trusted_Attendance.Resources.Strings {
         internal static string msg_confirmRemoveStudentFromSession {
             get {
                 return ResourceManager.GetString("msg_confirmRemoveStudentFromSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copied to the clipboard..
+        /// </summary>
+        internal static string msg_copiedToClipboard {
+            get {
+                return ResourceManager.GetString("msg_copiedToClipboard", resourceCulture);
             }
         }
         

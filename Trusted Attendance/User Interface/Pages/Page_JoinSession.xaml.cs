@@ -55,7 +55,7 @@ public partial class Page_JoinSession : ContentPage {
                 identityIconTint.TintColor = AppHelpers.AccentColor;
                 lbl_upperCaption.Text = AppStrings.scanning;
 
-                await AppHelpers.MakeSnackbar(AppStrings.msg_scanningHasBeenResumed);
+                await AppHelpers.MakeSnackbarAsync(AppStrings.msg_scanningHasBeenResumed);
             }
             else {
                 Shell.SetTitleColor(this, lbl_title.TextColor = identityIconTint.TintColor = AppHelpers.DangerTextColor);
@@ -64,7 +64,7 @@ public partial class Page_JoinSession : ContentPage {
                 lbl_noSessionsAvailable.IsVisible = true;
                 lbl_upperCaption.Text = AppStrings.stoppedScanning;
 
-                await AppHelpers.MakeSnackbar(AppStrings.msg_scanningHasBeenStopped);
+                await AppHelpers.MakeSnackbarAsync(AppStrings.msg_scanningHasBeenStopped);
             }
         }
         catch (Exception ex) {
@@ -120,6 +120,10 @@ public partial class Page_JoinSession : ContentPage {
     protected override async void OnNavigatedTo(NavigatedToEventArgs args) {
         base.OnNavigatedTo(args);
 
+        await PerformOnNavigatedTo();
+    }
+
+    private async Task PerformOnNavigatedTo() {
         try {
             if (_popupShown) {
                 _popupShown = false;
@@ -152,6 +156,10 @@ public partial class Page_JoinSession : ContentPage {
     protected override async void OnNavigatingFrom(NavigatingFromEventArgs args) {
         base.OnNavigatingFrom(args);
 
+        await PerformOnNavigatedFrom();
+    }
+
+    private async Task PerformOnNavigatedFrom() {
         try {
             if (_popupShown)
                 return;
@@ -181,7 +189,7 @@ public partial class Page_JoinSession : ContentPage {
                 return;
             }
 
-            _joinInProgress = true;
+            selectedSession.IsConnecting = _joinInProgress = true;
 
             try {
                 var joined = await _bluetoothScannerService.ConnectWriteStudentNameDisconnectAsync(selectedSession.DeviceAddress);
@@ -195,7 +203,7 @@ public partial class Page_JoinSession : ContentPage {
                     grd_availableSessions.IsVisible = false;
                     btn_joinAnotherSession.IsVisible = true;
 
-                    await _bluetoothScannerService.TerminateAsync();
+                    await PerformOnNavigatedFrom();
                     await _dbService.SaveJoinedSessionAsync(GetJoinedSessionDto(selectedSession.SessionName));
                 }
                 else {
@@ -227,7 +235,7 @@ public partial class Page_JoinSession : ContentPage {
             btn_joinAnotherSession.IsVisible = false;
             grd_availableSessions.IsVisible = true;
 
-            await _bluetoothScannerService.InitiateAfterPermissionsAsync();
+            await PerformOnNavigatedTo();
         }
         catch (Exception ex) {
             Debug.WriteLine($"[JoinSession] Restarting the scan failed: {ex}");

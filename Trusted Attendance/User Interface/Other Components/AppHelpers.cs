@@ -112,7 +112,7 @@ public static class AppHelpers {
         }
     }
 
-    public static async Task MakeToast(string message) => await Toast.Make(message).Show();
+    public static async Task MakeToastAsync(string message) => await Toast.Make(message).Show();
 
-    public static async Task MakeSnackbar(string message) => await Snackbar.Make(message, actionButtonText: AppStrings.ok, duration: TimeSpan.FromSeconds(4), visualOptions: SnackbarOptions).Show();
+    public static async Task MakeSnackbarAsync(string message) => await Snackbar.Make(message, actionButtonText: AppStrings.ok, duration: TimeSpan.FromSeconds(4), visualOptions: SnackbarOptions).Show();
 }

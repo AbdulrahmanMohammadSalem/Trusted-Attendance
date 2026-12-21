@@ -16,7 +16,6 @@
             StatusBarStyle="{AppThemeBinding Light=DarkContent, Dark=LightContent}"/>
     </TabbedPage.Behaviors>
 
-    <pages:Page_StudentsHistory x:Name="page_studentsHistory" Title="{x:Static strings:AppStrings.studentsHistory}" IconImageSource="students_history.png"/>
     <pages:Page_SessionsHistory x:Name="page_sessionsHistory" Title="{x:Static strings:AppStrings.sessionsHistory}" IconImageSource="active_session.png"/>
+    <pages:Page_StudentsHistory x:Name="page_studentsHistory" Title="{x:Static strings:AppStrings.studentsHistory}" IconImageSource="students_history.png"/>
 </TabbedPage>
-    

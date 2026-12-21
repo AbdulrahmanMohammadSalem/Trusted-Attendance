@@ -420,4 +420,10 @@
   <data name="msg_nameIsTooLong" xml:space="preserve">
     <value>The name is too long.</value>
   </data>
+  <data name="copyNames" xml:space="preserve">
+    <value>Copy Names</value>
+  </data>
+  <data name="msg_copiedToClipboard" xml:space="preserve">
+    <value>Copied to the clipboard.</value>
+  </data>
 </root>
