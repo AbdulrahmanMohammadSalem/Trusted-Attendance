@@ -256,14 +256,9 @@ public sealed class BluetoothBroadcasterService : IAsyncDisposable {
     }
 
     private void UnsubscribeFromCharacteristicEvents() {
-        if (_studentNameChar is not null)
-            _studentNameChar.WriteRequested -= HandleStudentNameWriteRequested;
-
-        if (_sessionInfoChar is not null)
-            _sessionInfoChar.ReadRequested -= HandleSessionInfoReadRequested;
-
-        if (_sessionNameChunkChar is not null)
-            _sessionNameChunkChar.ReadRequested -= HandleSessionNameChunkReadRequested;
+        _studentNameChar?.WriteRequested -= HandleStudentNameWriteRequested;
+        _sessionInfoChar?.ReadRequested -= HandleSessionInfoReadRequested;
+        _sessionNameChunkChar?.ReadRequested -= HandleSessionNameChunkReadRequested;
     }
 
     // ───────────────────────────── Request handlers (synchronous on purpose) ─────────────────────────────

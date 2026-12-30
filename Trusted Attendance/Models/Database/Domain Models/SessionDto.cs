@@ -41,6 +41,7 @@ public class SessionDto {
                 1 => "طالب واحد فقط",
                 2 => "طالبان اثنان",
                 >= 3 and <= 10 => $"{totalJoinedStudents} طلاب",
+                >= 11 and <= 99 => $"{totalJoinedStudents} طالبًا",
                 _ => $"{totalJoinedStudents} طالب"
             }}";
         }
