@@ -93,7 +93,8 @@ public sealed class BluetoothScannerService : IAsyncDisposable {
     public async Task<bool> InitiateAfterPermissionsAsync() {
         ObjectDisposedException.ThrowIf(_disposed, this);
 
-        await _lifecycleLock.WaitAsync();
+        if (_lifecycleLock.CurrentCount > 0)
+            await _lifecycleLock.WaitAsync();
 
         try {
             ObjectDisposedException.ThrowIf(_disposed, this);

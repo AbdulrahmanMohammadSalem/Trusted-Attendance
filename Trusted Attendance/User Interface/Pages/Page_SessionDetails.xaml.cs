@@ -58,6 +58,7 @@ public partial class Page_SessionDetails : ContentPage {
                 1 => "طالب واحد فقط",
                 2 => "طالبان اثنان",
                 >= 3 and <= 10 => $"{totalStudents} طلاب إجمالًا",
+                >= 11 and <= 99 => $"{totalStudents} طالبًا إجمالًا",
                 _ => $"{totalStudents} طالب إجمالًا"
             };
         }
